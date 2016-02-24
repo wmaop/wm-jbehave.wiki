@@ -1,7 +1,7 @@
 # Welcome
 This Project enables Behavioural Driven Unit Testing for webMethods Designer.
 
-# Why Unit Test and why wm-jbehave?
+# Why Unit Test with wm-jbehave?
 
 
 #Getting started
