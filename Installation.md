@@ -20,6 +20,9 @@ Once installed, configure the plug-in within Designer by going to the menu bar a
 * Click _OK_ to finish the configuration
 
 The purpose of this configuration is so that files under _src/test/resources_ ending in .story are recognised and shown with a different icon:
+
 ![Example of story folder](images/configurationStoryFolder.PNG)
+
 And when opened, stories will appear with the same icon in the editor and have highlighted text
+
 ![Example of story highlighted by plug-in](images/configurationSampleStory.PNG)
