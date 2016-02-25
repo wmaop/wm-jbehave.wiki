@@ -4,5 +4,5 @@ Start Designer then:
 * Click the _Add..._ button
 * Enter a name of: _JBehave_
 * Add the the new site location of _http://jbehave.org/reference/eclipse/updates/_  and click OK
-![Adding JBehave as a location](images/addRepository.png)
+![Adding JBehave as a location](/images/addRepository.png)
 * Select the JBehave feature and follow standard Eclipse installation procedure (Next -> Next -> I accept.... -> Finish)
