@@ -51,21 +51,27 @@ Each step must appear on its own line so ignore the word wrapping in the table d
   + **$jexlPipelinExpression$** An expression in JEXL format that tests the contents of the pipeline and returns a boolean value of true to indicate the expression has passed its test.  See the page detailing JEXL Expressions for more information about the format.
 
 | Given | Purpose | Description |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **Given pipeline values** _$jexlVariableExpression$_ | To set up pipeline variables prior to a test execution	| Sometimes setting up complete IData structure might seem overkill, such as the simple test above. This step allows the declaration of one or more simple variables to be inserted into the pipeline. It is a JEXL statement expression so JEXL syntax applies. Where more than one variable is defined, each must be separated by a semi-colon. <br>E.g: _Given pipeline values inString1 = "hello "; inString2 = "world"_ |
 | **Given mock** _$serviceName$_ **always returning** _$idataFile$_ | To create a mock that always returns the same IData content | Replace _serviceName$_ with the name of the service and specify $idataFile$ as the relative source of the IData file |
 | **Given mock** _$serviceName$_ **returning** _$idataFile$_ **when** _$jexlPipelineExpression$_ | Returns content only when the pipeline matches the JEXL expression | This step allows content to be conditionally returned if the _$jexlPipelineExpression$_ expression matches the content of the pipeline that is submitted by the invoke. When matching, the contents of the $idataFile$ file are set in the pipeline. |
 | **Given** _$assertionId$_ **assertion** _$interceptPoint$_ **service** _$serviceName$_ **always** | Creates an assertion to unconditionally count the number of invocations | E.g: **Given** _EnrichAssertion_ **assertion** _before_ service org.wmaop.pub.functinality:doSomething **always** |
-Given $assertionId$ assertion $interceptPoint$ service $serviceName$ when $jexlPipelineExpression$	 	 
-Given exception $exception$ thrown calling service $serviceName$ always	 	 
-Given exception $exception$ thrown calling service $serviceName$ when $jexlPipelineExpression$	 	 
-When	 	 
-When invoke $serviceName$ with $idataFile$	 	 
-When invoke $serviceName$ without idata	 	 
-Then	 	 
-Then assertion $assertionId$ was invoked $invokeCount$ times	 	Verification that an assertion was executed.
-Then service $serviceName$ was invoked $invokeCount$ times	 	Useful to check that a mock was invoked a number of times. Only works with mocks, not general services
-Then pipeline has $jexlPipelineExpression$	 	 
-Then exception $exception$ was thrown	 	 
- 	 	 
-Then show pipeline in console	See the state of the returned pipeline	When debugging failing tests, using this step will display in the console the values returned from the service called in the When. Remove this step once the test passes otherwise it causes unnecessary output during test runs.
+| **Given** _$assertionId$_ **assertion** _$interceptPoint$_ **service** _$serviceName$_ **when** _$jexlPipelineExpression$_ | | |	 	 
+| **Given exception** _$exception$_ **thrown calling service** _$serviceName$_ **always** | | |
+| **Given exception** _$exception$_ **thrown calling service** _$serviceName$_ **when** _$jexlPipelineExpression$_
+
+| When | Purpose | Description |
+| :--- | :--- | :--- |
+| **When invoke** _$serviceName$_ **with** _$idataFile$_ | | |
+| **When invoke** _$serviceName$_ **without idata** | | |
+
+| Then | Purpose | Description |
+| :--- | :--- | :--- |
+| **Then assertion** _$assertionId$_ **was invoked** _$invokeCount$_ **times** | Verification that an assertion was executed. | |
+| **Then mock** _$serviceName$_ **was invoked** _$invokeCount$_ **times** | Verify mock was called | Useful to check that a mock was invoked a number of times. Only works with mocks, not general services |
+| **Then pipeline has** _$jexlPipelineExpression$_ | Verify pipeline contents | |
+| **Then exception** _$exception$_ **was thrown** | Check exception occurred | Verifies that the service exited having thrown the exception specified |
+
+| Others | Purpose | Description |
+| :--- | :--- | :--- |
+| **Then show pipeline in console** | See the state of the returned pipeline | When debugging failing tests, using this step will display in the console the values returned from the service called in the When. Remove this step once the test passes otherwise it causes unnecessary output during test runs. |
