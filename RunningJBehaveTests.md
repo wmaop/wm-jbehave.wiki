@@ -1,6 +1,7 @@
 ﻿# Running JBehave tests
 
-To run tests, right click on to the project and select Run As -> JUnit Test
+To run tests, ensure you are in the Java Perspective, right click on to the project and select Run As -> JUnit Test
+
 If you are using a server which is on a different machine or have credentials different to the default you'll see connection errors in the Console.
 ```
 Using timeout for story exception.story of 300 secs.
@@ -13,5 +14,7 @@ On the Arguments tab, specify VM arguments of:
 * -Dwm.server.port=<port number>   -   Default port number is 5555, change to the HTTP port if different
 * -Dwm.server.username=<user name>   -  Default user name is Administrator
 * -Dwm.server.password=<password>   -   Default password is manage
+
+![Setting the host when running](images/runningSettingHost.PNG)
 
 Apply the settings and re-run the test
