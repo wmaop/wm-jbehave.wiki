@@ -1,0 +1,66 @@
+﻿Introduction
+JEXL is an Apache Commons library intended to facilitate the implementation of dynamic and scripting features in applications.  JEXL name stands for Java EXpression Language, a simple expression language originally inspired by Apache Velocity and the Expression Language defined in the JavaServer Pages Standard Tag Library version 1.1 (JSTL) and JavaServer Pages version 2.0 (JSP). JEXL 2.0 added features inspired by Unified EL. The syntax is now close to a mix of ECMAScript and "shell-script" making it easy to master by developers or testers. 
+In some places within the AOP testing framework it is possible to specify a JEXL expression to test for values in the pipeline. 
+Expressions
+A JEXL expression allows conditions to be defined such that they can influence the behaviour of the mock framework by making a decision based on what has happened in previous flow steps.   An expression can reference the pipeline by using a dotted notation for pipeline elements and use the regular operators to test for equality, greater, less than, etc.   The sample below shows some idata
+````
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+    <value name="producerId">2</value>
+    <record name="producer" javaclass="com.wm.data.ISMemDataImpl">
+      <value name="name">Sumito Namachi</value>
+      <value name="contactDuration">36</value>
+````
+Some simple expressions might be:
+* producerId == 2   
+* producer.name == "Sumito Namachi"
+* producer.contractDuration > 24
+Its possible to use regular expressions and 'in' style checks:
+* producer.contractDuration =~ [24, 36,48]
+* producer.name =~ "Sumito.*"
+The JEXL reference guide has more detail
+Retrieving array values
+In some documents, the data may appear as an array of elements.  To access arrays the usual Java like syntax of square brackets with an integer value, starting at 0, to indicate the array position.  For example:
+````
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+      <array name="agents" javaclass="com.wm.data.ISMemDataImpl">
+          <value name="agentId">122</value>
+          <value name="agentId">134</value>
+      </record>
+  </record>
+</IDataXMLCoder>
+````
+In the case an array of agents are available so to access the first id the expression would be agents[0].agentId
+Dealing with special characters - namespaces and other cases
+JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and dollar ($) in names.   In some cases there may be a need to reference a pipeline variable that has a space, hyphen or colon within it.   Use the backslash character (\) to escape the restricted character.   Internally within the JEXL processing the backslash is replaced.
+* spaces -  such as the Business Rules variable "Project Name"  to "Project\ Name"
+* hyphen - "my-variable"  would become "my\-variable"
+* colon - colons are used within namespaces, for example, this is a snippet of IData for a document reference:
+````
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.util.Values">
+     <value name="producerId">2</value>
+     <record name="producer" javaclass="com.wm.data.ISMemDataImpl">
+         <value name="prd:Id">2</value>
+     </record>
+   </record>
+</IDataXMLCoder>
+````
+Note that the names have a colon in them as the namespace separator.  So a reference to producer.prd:Id would fail.   In this case, escape all colons with \ character  such that this example would now be producer.prd\:Id.
+
+In order to get around the character reference issue, the variables are renamed internally.   When things go wrong with your expressions being incorrectly formatted, in error, etc, you may see oddly named variables containing combinations of underscore and dollar.  The internal representation is:
+Colon is replaced as ___$ (Three underscores and dollar) so that "foo\:bar" is translated to "foo___$bar"
+Hyphen is replaced with __$$ (Two underscores and two dollars) so that "foo-bar" is translated to "foo__$$bar"
+Space is replaced with __$_ (Two underscores, dollar, underscore) so that "foo bar" is translated to "foo__$_bar"
+You should still be able to make out to which variable the error relates and correct the issue.   You do not need to ever use the encoded representation.
+Note you never need to escape the use of an underscore or dollar within a name so that "foo$bar" and "foo_bar" are both valid with no escaping.
+Functions
+JEXL also offers the ability to define and use functions.  Custom functions available are:
+arrays
+arrays:contains(arr, str)  -  Searches for str in the array arr
+arrays:matches(arr, regex) - Searches for the regex match in the string array arr
+ 
+Further information
+Details of the syntax is available at http://commons.apache.org/proper/commons-jexl/reference/syntax.html
+From this list you will see that anywhere a variable is mentioned its possible to use the expression in evaluating the pipeline.
