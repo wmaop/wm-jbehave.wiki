@@ -14,4 +14,6 @@ On the Arguments tab, specify VM arguments of:
 * -Dwm.server.username=<user name>   -  Default user name is Administrator
 * -Dwm.server.password=<password>   -   Default password is manage
 
+![Setting the host when running](images/runningSettingHost.PNG)
+
 Apply the settings and re-run the test
