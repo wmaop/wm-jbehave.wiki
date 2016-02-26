@@ -22,6 +22,6 @@ To fulfil the need for expressions, Apache Commons JEXL was chosen for its range
 
 Underpinning all of this is an AOP style framework (wm-aop) that allows interception of service before or after they are called, to alter or check the pipeline, or can it replace a service in it entirety to Mock service behaviour.
 
-AOP framework is flexible to inject any form of interception code and with its restful interface can be used with other test tools, such as Smartbear Ready!API
+AOP framework is flexible to inject any form of interception code and with its restful interface can be used with other test tools, such as [Smartbear Ready!API](https://smartbear.com/product/ready-api/overview/)
 
 
