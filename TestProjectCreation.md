@@ -35,6 +35,7 @@ import de.codecentric.jbehave.junit.monitoring.JUnitReportingRunner;
 public class TestRunner extends JBehaveRunner {}
 ''''
 * Create your first story.  Right click on src/test/resources/stories and select New -> Other then choose JBehave Story (Or type 'story' at the top)
+![Create a new story](images/createNewStory.PNG)
 * Paste in a sample to your story to test it: 
 ````
 Verify pipeline interaction
