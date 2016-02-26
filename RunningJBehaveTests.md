@@ -1,6 +1,7 @@
 ﻿# Running JBehave tests
 
-To run tests, right click on to the project and select Run As -> JUnit Test
+To run tests, ensure you are in the Java Perspective, right click on to the project and select Run As -> JUnit Test
+
 If you are using a server which is on a different machine or have credentials different to the default you'll see connection errors in the Console.
 ```
 Using timeout for story exception.story of 300 secs.
