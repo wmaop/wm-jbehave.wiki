@@ -1,6 +1,7 @@
-﻿A test project is not required to be defined as a IS package.  It is just a stand alone Java project that runs tests but needs configuration with which to identify the server it's communicating with.
+Running JBehave tests results in the execution of a java class, finding the tests within a directory then exercising these tests against a running IS (Local by default but can be a server elsewhere).   There is no explicit need for the tests to be located within the IS package which they are being tested.  ﻿A test project therefore can be a stand alone Java project that only runs tests.
 
-* Create a regular maven Java project with an empty POM
+To set up as a separate project:
+* Create a regular Maven Java project with an empty POM
 * In the POM add a single dependency to the latest version:
 ````
 <dependencies>
