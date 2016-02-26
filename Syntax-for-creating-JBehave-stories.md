@@ -1,5 +1,11 @@
 ﻿# Structure
-Stories are created as a set of scenarios, each with sequential steps,   The steps 
+Tests are structured in story files, each file having one or more scenarios.
+Test steps within a scenario follow the BDD naming approach using simple phrases
+Steps allow setting up of pipeline variables establishing mocks, invoking services,
+validating mock invocation and verifying pipeline contents.  Tests are executed with Junit which runs all of the stories.
+Each successful story step is shown with green tick and overall green bar if all test scenarios pass
+
+Stories are created as a set of scenarios, each with sequential step phrases.  The step phrases are based on:
 * **Given** - This is the set up of the test where there can be one or more steps
 * **When** - A single step to invoke the service you want to test
 * **Then** - Multiple steps to verify that the Given and Invoke have the expected returns.
