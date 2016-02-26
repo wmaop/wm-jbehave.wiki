@@ -13,9 +13,9 @@ To set up as a separate project:
     </dependency>
 </dependencies>
 ````
-* Create a src/test/resources/data folder into which all your IData XML files should reside
-* Create a src/test/resources/stories folder where all you .story files should be created
-* Add a log4j.properties file with default output:
+* Create a _src/test/resources/data_ folder into which all your IData XML files should reside
+* Create a _src/test/resources/stories_ folder where all you .story files should be created
+* Add a log4j.properties file into _src/test/resources_ with default output:
 ````
 # Root logger option
 log4j.rootLogger=DEBUG, stdout
@@ -35,7 +35,7 @@ import de.codecentric.jbehave.junit.monitoring.JUnitReportingRunner;
 @RunWith(JUnitReportingRunner.class)
 public class TestRunner extends JBehaveRunner {}
 ````
-* Create your first story.  Right click on src/test/resources/stories and select New -> Other then choose JBehave Story (Or type 'story' at the top)
+* Create your first story.  Right click on _src/test/resources/stories_ and select New -> Other then choose JBehave Story (Or type 'story' at the top)
 ![Create a new story](images/createNewStory.PNG)
 * Paste in a sample to your story to test it: 
 ````
