@@ -1,23 +1,25 @@
 ﻿# Structure
 Tests are structured in story files, each file having one or more scenarios.
-Test steps within a scenario follow the BDD naming approach using simple phrases
-Steps allow setting up of pipeline variables establishing mocks, invoking services,
-validating mock invocation and verifying pipeline contents.  Tests are executed with Junit which runs all of the stories.
-Each successful story step is shown with green tick and overall green bar if all test scenarios pass
+Test steps within a scenario follow the BDD naming approach using simple phrases.
 
-Stories are created as a set of scenarios, each with sequential step phrases.  The step phrases are based on:
+Steps allow setting up of pipeline variables establishing mocks, invoking services,
+validating mock invocation and verifying pipeline contents.  Tests are executed with Junit which runs all of the stories, with a green tick shown for each successful story step and overall green bar if all test scenarios pass
+
+Each sequential step is a phrase based on:
 * **Given** - This is the set up of the test where there can be one or more steps
 * **When** - A single step to invoke the service you want to test
 * **Then** - Multiple steps to verify that the Given and Invoke have the expected returns.
 
-An example Scenario within a story is:
+Taking a standard service, string concatenation, this service can be tested:
 ````
-Scenario:
+Scenario: Concatenate two strings
 Given pipeline values inString1 = "hello"; inString2 = "world"
 When invoke pub.string:concat without idata
 Then pipeline has value == "hello world"
 ````
-The _Given_ is setting up two pipeline values.    The _When_ is invoking a service without passing and additional IData in the pipeline.  The _Then_ performs a test on the pipeline looking for value to be of that string.  If the test fails then the unit test will fail, red bar and the step in error highlighted with a cross.   It also shows what the problem could be in the Failure Trace   E.g.:
+The _Given_ is setting up two pipeline values which correspond to the inputs required by the service.    The _When_ is invoking a service without passing any additional values to the pipeline. Values are passed into services in the form of IData files.   The _Then_ performs a test on the pipeline looking for _value_ to be the concatenated result.  Running this test, it should pass with a green bar and green ticks against all the steps.  
+
+If the test fails then the unit test will fail, red bar and the step in error highlighted with a cross.   It also shows what the problem could be in the Failure Trace.  In the example below, the _Then_ has failed when testing the string match:
 
 ![Failed execution of a story](images/syntaxFailedStory.PNG)
 
