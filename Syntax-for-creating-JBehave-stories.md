@@ -53,10 +53,13 @@ Each line in the story is made up from a step statement based on set phrases.  T
 Each step must appear on its own line so ignore the word wrapping in the table due to formatting limitations within the wiki space.
 
 * Parameter place holders are shown as $...$ and should be replaced with actual values
-  + **$jexVariableExpression$** one or more expressions to set a pipeline value in the form of _name = value_ such as _myVar = "hello"_   Where there is the need to set more than one variable, seperate with a semi-colon, e.g: _a = 1; b = "two"_
-  + **$serviceName$** The fully qualified webMethods namespace of a service, eg: org.wmaop.pub.connectivity:doSomething
+  + **$jexVariableExpression$** one or more expressions to set a pipeline value in the form of _name = value_ such as _myVar = "hello"_   Where there is the need to set more than one variable, separated with a semicolon, e.g: _a = 1; b = "two"_
+  + **$serviceName$** The fully qualified webMethods namespace of a service, eg: _org.wmaop.pub.connectivity:doSomething_
   + **$idataFile$** A file containing data in the IData format (The same XML format as that when you capture a pipeline) File references to IData are relative from the src/test/resources directory so, for example, specifying data/pubresponse.xml as the name would pull the file from src/test/resources/data/pubresponse.xml
   + **$jexlPipelinExpression$** An expression in JEXL format that tests the contents of the pipeline and returns a boolean value of true to indicate the expression has passed its test.  See the page detailing JEXL Expressions for more information about the format.
+  + **$assertionId$** A name used to identify an assertion.  This name is used to define and refer to the assertion and will be displayed at test failure.  Should be something meaningful to the test, unique, camelcase for easy reading and be alphanumeric with no spaces, such as _BeforeSendInvoice_ or _hasExpiredPolicy_
+  + **$interceptPoint$** The point at which the mock or assertion will be triggered.  Values can be either _before_ to be triggered before a service; _after_ to trigger after a service;  or _invoke_ to be triggered in-place of a service.
+  + **$exception$** The fully qualified Java class name of an exception that needs to be raised or tested for, such as _java.lang.RuntimeExcpetion_
 
 | Given | Purpose | Description |
 | :--- | :--- | :--- |
