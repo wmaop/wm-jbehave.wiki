@@ -49,10 +49,21 @@ This phrase will load the IData from the _yyy_ specified file and set it in the 
 This is loading the file _lorem.xml_ from the _data_ directory within the project (See [Test project set up and options](Test-project-set-up-and-options) for more information on how the files are located and loaded) then the _rootSvc_ is invoked.
 
 ### Using Given to overwrite IData supplied values
-When testing multiple conditions with many varied inputs, its sometimes required to alter some input parameters to a service.   Creating lots of IData files where one value has changed is tedious and verbose.  It is possible to create one IData file and have values overriden by using the _Given pipeline values_ step in conjunction with the _When invoke .. with .._ step.   An example of this is:
+When testing multiple conditions with many varied inputs, its sometimes required to alter some input parameters to a service.   Creating lots of IData files where one value has changed is tedious and verbose.  It is possible to create one IData file and have values overridden by using the _Given pipeline values_ step in conjunction with the _When invoke .. with .._ step.   An example of this is  where we have a simple IData content:
 ````
-
-
+<IDataXMLCoder version="1.0">
+    <record javaclass="com.wm.data.ISMemDataImpl">
+        <value name="lorem">ipsum</value>
+        <value name="dolor">sit</value>
+    </record>
+</IDataXMLCoder>
+````
+And we invoke a service but first override _lorem_ to have a different value.  The test is looking for _lorem_ being _amet_ and not the _ipsum_ value from the IData file
+````
+Given pipeline values lorem = "amet"
+When invoke org.wmaop.test.services:rootSvc with data/lorem.xml
+Then pipeline has lorem == "amet"
+````
 ## Mocks
 * returning data
 * expressions
