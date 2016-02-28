@@ -34,19 +34,26 @@ And pipeline has inString1 == "hello"
 
 # Types of functionality
 ## Pipeline values
-Supplying idata on invoke
-Using given to supply a value instead of idata
-Using given to overwrite idata supplied values
+The scenarios rely on the setting up of data into the pipeline then testing that the pipeline has values.  To do this there are two options: Direct set up using a _Given pipeline values_ phrase or supplying data from a file.
+### Setting pipeline values within the scenario
+A phrase exists that allows one or more simple values such as strings numbers, etc to be set in to the pipeline before the service is called.  Using the phrase **Given pipeline values ** followed by one or more _name = value_ assignments sets those into the pipeline.   Where there is more than one required, separate each on the same line with a semicolon followed by a space, e.g _Given pipeline values inString1 = "hello"; inString2 = "world"_   This method of assignment is not suitable for setting long strings of complex XML, lots of values, etc and where that is required, use an IData file instead.
+
+### Supplying data using IData files
+The internal pipeline format of webMethods is known as IData and is a key-value map hierarchy of the pipeline and its documents.   You can see this format if using 
+* Supplying idata on invoke
+* Using given to overwrite idata supplied values
+Using the _Given pipeline values_ has a second function - To override that supplied by an IData file.
+
 ## Mocks
-returning data
-expressions
+* returning data
+* expressions
 ## Assertions
-Conditional or always
-position as before or after, not invoke
-Always verify
+* Conditional or always
+* position as before or after, not invoke
+* Always verify
 ## Exceptions
-Defining exceptions to be thrown in place of a service or before/after to interrupt flow
-Checking exception otherwise test fails
+* Defining exceptions to be thrown in place of a service or before/after to interrupt flow
+* Checking exception otherwise test fails
  
 # Syntax
 Each line in the story is made up from a step statement based on set phrases.  The phrases are shown below in the table.
