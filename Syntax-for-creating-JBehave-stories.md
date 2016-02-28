@@ -73,12 +73,12 @@ Each step must appear on its own line so ignore the word wrapping in the table d
 
 | When | Purpose | Description |
 | :--- | :--- | :--- |
-| **When invoke** _$serviceName$_ **with** _$idataFile$_ | | |
-| **When invoke** _$serviceName$_ **without idata** | | |
+| **When invoke** _$serviceName$_ **with** _$idataFile$_ | Invoke a service with data | Used to invoke a service and pass in data to the pipeline.  Normally used to comply with the service inputs and supply data to initiate the test condition |
+| **When invoke** _$serviceName$_ **without idata** | Invoke a service without any input | A straight invoke without using data from a file.  Can be useful if simple pipeline data is already set with the _Given pipeline values_ and not further pipeline content is required |
 
 | Then | Purpose | Description |
 | :--- | :--- | :--- |
-| **Then assertion** _$assertionId$_ **was invoked** _$invokeCount$_ **times** | Verification that an assertion was executed. | |
+| **Then assertion** _$assertionId$_ **was invoked** _$invokeCount$_ **times** | Verification that an assertion was executed. | Used to check that an assertion set up with a _Given xxx assertion_ has been called a number of times.  This helps to verify that a loop or iteration through some data for instance has been executed correctly |
 | **Then mock** _$serviceName$_ **was invoked** _$invokeCount$_ **times** | Verify mock was called | Useful to check that a mock was invoked a number of times. Only works with mocks, not general services |
 | **Then pipeline has** _$jexlPipelineExpression$_ | Verify pipeline contents | |
 | **Then exception** _$exception$_ **was thrown** | Check exception occurred | Verifies that the service exited having thrown the exception specified |
