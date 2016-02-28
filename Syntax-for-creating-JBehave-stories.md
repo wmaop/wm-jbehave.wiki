@@ -65,7 +65,14 @@ When invoke org.wmaop.test.services:rootSvc with data/lorem.xml
 Then pipeline has lorem == "amet"
 ````
 ## Mocks
-* returning data
+Injecting data into your service and testing the output form the basis of the tests but an important part is eliminating service dependencies so that the test and the package it is deployed in becomes independent.   Mocking out dependant services allows you to control what's returned so that the service under test is exercised without having to set up other systems or complex data flows.
+
+Using the set _Given mock_ a service can be replaced with a mock such that it returns some pipeline values instead of calling the real thing.  There are two alternatives to this approach, always returning data or conditionally returning it.
+### Always returning IData
+
+`Given mock org.wmaop.test:aMockedService always returning data/mydata.xml`
+
+### Returning data based on a condition and multiple returns
 * expressions
 ## Assertions
 * Conditional or always
