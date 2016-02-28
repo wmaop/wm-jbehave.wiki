@@ -41,10 +41,17 @@ A phrase exists that allows one or more simple values such as strings numbers, e
 This method of assignment is not suitable for setting long strings of complex XML, lots of values, etc and where that is required, use an IData file instead.
 
 ### Supplying data using IData files
-The internal pipeline format of webMethods is known as IData and is a key-value map hierarchy of the pipeline and its documents.   You can see this format if using the _pub.flow:savePipeline_ to capture pipeline contents during a service execution.  The format is well defined and can be easily edited with an XML tool.
-* Supplying idata on invoke
-* Using given to overwrite idata supplied values
-Using the _Given pipeline values_ has a second function - To override that supplied by an IData file.
+The internal pipeline format of webMethods is known as IData and is a key-value map hierarchy of the pipeline and its documents.   You can see this format if using the _pub.flow:savePipeline_ to capture pipeline contents during a service execution.  The format is well defined and can be easily edited with an XML tool.  Using _savePipeline_ will give examples and if you want to capture data without modifying any flow, the RESTful _pipeline capture_ functionality in _wmaop_ can do that.
+
+Once you have IData files they can be used to set the pipeline contents when the service under test is invoked with the phrase _When invoke_ xxx _with_ yyy
+This phrase will load the IData from the _yyy_ specified file and set it in the pipeline before the service xxx is called.  An example might be
+`When invoke org.wmaop.test.services:rootSvc with data/lorem.xml`
+This is loading the file _lorem.xml_ from the _data_ directory within the project (See [Test project set up and options](Test-project-set-up-and-options) for more information on how the files are located and loaded) then the _rootSvc_ is invoked.
+
+### Using Given to overwrite IData supplied values
+When testing multiple conditions with many varied inputs, its sometimes required to alter some input parameters to a service.   Creating lots of IData files where one value has changed is tedious and verbose.  It is possible to create one IData file and have values overriden by using the _Given pipeline values_ step in conjunction with the _When invoke .. with .._ step.   An example of this is:
+````
+
 
 ## Mocks
 * returning data
