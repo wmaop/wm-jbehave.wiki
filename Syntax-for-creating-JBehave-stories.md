@@ -74,6 +74,7 @@ Using the set _Given mock_ a service can be replaced with a mock such that it re
 
 ### Returning data based on a condition and multiple returns
 * expressions
+
 ## Assertions
 * Conditional or always
 * position as before or after, not invoke
