@@ -60,16 +60,18 @@ In order to get around the character reference issue, the restricted characters 
 * Space is replaced with __spc_  so that "foo bar" is translated to "foo__spc_bar"
 * The @ is replaced with __att_
 * Asterisk (\*) is replaced with __ast_
-You should still be able to make out to which variable the error relates and correct the issue.   You do not need to ever use the encoded representation.
 
-Note you never need to escape the use of an underscore or dollar within a name so that "foo$bar" and "foo_bar" are both valid with no escaping.
+Using knowledge of the representations above, you should still be able to make out to which variable the error relates and correct the issue.   You never need use the encoded representation in your JEXL expression.
+
+You never need to escape the use of an underscore or dollar within a name so that "foo$bar" and "foo_bar" are both valid with no escaping.
 
 ## Functions
-JEXL also offers the ability to define and use functions.  Custom functions available are:
+JEXL also offers the ability to define and use custom functions which are an extension to the language.   A function allows some complex processing to occur but is represented in the JEXL expression as a simple declaration.   Functions are pieces of Java code and for more information on how to define and extend them, see the _wm-aop-util_ project
+
+Current functions available are:
 ### arrays
 * arrays:contains(arr, str)  -  Searches for str in the array arr
 * arrays:matches(arr, regex) - Searches for the regex match in the string array arr
  
-## Further information
-Details of the syntax is available at http://commons.apache.org/proper/commons-jexl/reference/syntax.html
-From this list you will see that anywhere a variable is mentioned its possible to use the expression in evaluating the pipeline.
+## Further information on JEXL
+Details of the syntax is available at [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html)
