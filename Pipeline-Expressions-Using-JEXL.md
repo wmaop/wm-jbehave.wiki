@@ -37,7 +37,8 @@ In some documents, the data may appear as an array of elements.  To access array
 In the case an array of agents are available so to access the first id the expression would be agents[0].agentId
 
 ## Dealing with special characters - namespaces and other cases
-JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and dollar ($) in names.   In some cases there may be a need to reference a pipeline variable that has a space, hyphen or colon within it.   Use the backslash character (\) to escape the restricted character.   Internally within the JEXL processing the backslash is replaced.
+JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and dollar ($) in names.   In some cases there may be a need to reference a pipeline variable that uses a restricted character such as space, hyphen, dollar, at sign or colon.   Use the backslash character (\) in front of the restricted character to escape it.   Internally within the JEXL processing the backslash is replaced.
+
 * spaces -  such as the Business Rules variable "Project Name"  to "Project\ Name"
 * hyphen - "my-variable"  would become "my\-variable"
 * colon - colons are used within namespaces, for example, this is a snippet of IData for a document reference:
@@ -53,10 +54,12 @@ JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and do
 ````
 Note that the names have a colon in them as the namespace separator.  So a reference to producer.prd:Id would fail.   In this case, escape all colons with \ character  such that this example would now be producer.prd\:Id.
 
-In order to get around the character reference issue, the variables are renamed internally.   When things go wrong with your expressions being incorrectly formatted, in error, etc, you may see oddly named variables containing combinations of underscore and dollar.  The internal representation is:
-* Colon is replaced as ___$ (Three underscores and dollar) so that "foo\:bar" is translated to "foo___$bar"
-* Hyphen is replaced with __$$ (Two underscores and two dollars) so that "foo-bar" is translated to "foo__$$bar"
-* Space is replaced with __$_ (Two underscores, dollar, underscore) so that "foo bar" is translated to "foo__$_bar"
+In order to get around the character reference issue, the restricted characters are transformed internally into a simplified code using valid characters.   When things go wrong with your expressions, such as being incorrectly formatted, in error, etc, you may see oddly named variables containing combinations of underscore and three letters.  The internal representation is:
+* Colon is replaced as __col_ (two underscores, 'col' and underscore) so that "foo\:bar" is translated to "foo__col_bar"
+* Hyphen is replaced with __hyp_  so that "foo-bar" is translated to "foo__hyp_bar"
+* Space is replaced with __spc_  so that "foo bar" is translated to "foo__spc_bar"
+* The @ is replaced with __att_
+* Asterisk (\*) is replaced with __ast_
 You should still be able to make out to which variable the error relates and correct the issue.   You do not need to ever use the encoded representation.
 
 Note you never need to escape the use of an underscore or dollar within a name so that "foo$bar" and "foo_bar" are both valid with no escaping.
