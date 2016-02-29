@@ -17,10 +17,12 @@ Some simple expressions might be:
 * producerId == 2   
 * producer.name == "Sumito Namachi"
 * producer.contractDuration > 24
+
 Its possible to use regular expressions and 'in' style checks:
 * producer.contractDuration =~ [24, 36,48]
 * producer.name =~ "Sumito.*"
-The JEXL reference guide has more detail
+
+The [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](JEXL reference guide) has more details.
 
 ### Retrieving array values
 In some documents, the data may appear as an array of elements.  To access arrays the usual Java like syntax of square brackets with an integer value, starting at 0, to indicate the array position.  For example:
