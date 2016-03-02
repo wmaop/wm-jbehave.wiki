@@ -1,3 +1,5 @@
+The JBehave plug-n for Designer gives syntax highlighting and content assist when you open stories.   While not necessary to author and execute JBehave test, it makes for a more productive and intuitive experience.
+
 Note that Designer 9.0 and earlier will not work with the JBehave plugin so you can run it in a regular vanilla Eclipse or a later version of Designer.
 
 # Adding the plugin to Designer
