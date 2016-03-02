@@ -1,3 +1,5 @@
+Note that Designer 9.0 and earlier will not work with the JBehave plugin so you can run it in a regular vanilla Eclipse or a later version of Designer.
+
 # Adding the plugin to Designer
 Start Designer then:
 * From the menu bar, select _Help_  then _Install New Software..._
