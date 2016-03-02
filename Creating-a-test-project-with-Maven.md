@@ -10,8 +10,11 @@ Running JBehave tests results in the execution of a java class, finding the test
 * Choose the _maven-archetype-quickstart_  and click Next
 * Enter a group id related to your company domain and team, eg: _com.acme.inttech_
 * Add an artifact id related to the IS package, eg: _ComAcmeBilling_
-* Set the version to something.  Usual is something like _1.0.0-SNAPSHOT_
-* Click Finish
+* Set the version to _1.0.0-SNAPSHOT_
+* Click Finish.  This will create the project and should show the project folder icon with a 'm' in the top left.
+
+With the project created, the next steps set up the library dependencies so that the correct version of JUnit is used and the wm-jbehave runtime is import for running the tests:
+
 * In the _Navigator_ or _Package Explorer_ view, locate the _pom.xml_ file, open it and select the _dependencies_ tab
 * If the version of JUnit is showing as 3.8.1, ie, pre 4.0, click the junit line, click _Properties..._ and change the version to *4.12* then click OK.
 * To add the JBehave runtime to the project, click _Add..._ for the Dependencies and enter
@@ -37,7 +40,7 @@ Running JBehave tests results in the execution of a java class, finding the test
 </dependencies>
 ````
 
-Within the _Navigator_ view:
+With the project and dependencies fully defined, next the directories and static configuration needs creating.  This could be from an unzipping of a template, a Maven archetype or other means to create default directory and files.  Within the _Navigator_ view:
 * Create a _src/test/resources/data_ folder into which all your IData XML files should reside
 * Create a _src/test/resources/stories_ folder where all you .story files should be created
 * Add a log4j.properties file into _src/test/resources_ with default output:
@@ -60,6 +63,8 @@ import de.codecentric.jbehave.junit.monitoring.JUnitReportingRunner;
 @RunWith(JUnitReportingRunner.class)
 public class TestRunner extends JBehaveRunner {}
 ````
+
+All the configuration at this point is complete.  Next is a simple test to prove the project is set up and the configuration in your IS server is set up correctly.
 * Create your first story.  Right click on _src/test/resources/stories_ and select _New_ -> _Other_ then choose _JBehave Story_ (Or type 'story' at the top)
 ![Create a new story](images/createNewStory.PNG)
 * Paste in a sample to your story to test it: 
@@ -77,5 +82,15 @@ When invoke pub.string:concat without idata
 Then show pipeline in console
 Then pipeline has value == "hello world"
 ````
-* Run the test by right-clicking on the _TestRunner_ class and selecting _Run As JUnit Test_   Your story should run and show a green bar within the JUnit view.
- 
+* Run the test by right-clicking on the _TestRunner_ class and selecting _Run As JUnit Test_   Your story should run and show a green bar within the JUnit view.   You can also right-click on the project and run as JUnit.
+
+If your IS instance is not running as localhost:5555 with the usual Administrator/manage then you'll need to change the run configuration to pass in the server location.
+
+* Right-click on the _TestRunner_ class (Or the project if you're running from there) and select _Run As_ -> _Run configurations..._
+* Click the _Arguments_ tab
+* In the VM arguments section you can add parameters to configure the location, one argument per line.   The values are:
+  * -Dwm.server.host=XXX where XXX is the host name or IP address, default is localhost
+  * -Dwm.server.port=PPP where PPP is the server port, default is 5555
+  * -Dwm.server.username=UUU where UUU is the user to connect to IS, default is Administrator
+  * -Dwm.server.password=PPP where PPP is the password, default is manage
+* Click _Apply_ and _Run_ to execute the test and verify your connection details
