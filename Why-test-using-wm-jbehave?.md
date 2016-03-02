@@ -22,4 +22,4 @@ Underpinning all of this is an AOP style framework (wm-aop) that allows intercep
 
 The AOP framework is flexible enough to inject any form of interception code and with its restful interface can be used with other test tools, such as [Smartbear Ready!API](https://smartbear.com/product/ready-api/overview/)
 
-Dan North created JBehave and [he describes its creation here](http://dannorth.net/introducing-bdd/0
+Dan North created JBehave and [he describes its creation here](http://dannorth.net/introducing-bdd/0)
