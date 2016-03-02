@@ -1,3 +1,5 @@
+Maven gives an easy way to manage package/project dependencies and provide a consistent way for developers to automatically set up projects within Eclipse.
+
 Running JBehave tests results in the execution of a java class, finding the tests within a directory then exercising these tests against a running IS (Local by default but can be a server elsewhere).   There is no explicit need for the tests to be located within the IS package which they are being tested.  ﻿A test project therefore can be a stand alone Java project that only runs tests.
 
 To set up as a separate project:
