@@ -17,11 +17,13 @@ The tests can live in one of three places:
     * If you are wanting to run the tests for every check-in, such as executing with Jenkins/Bamboo/etc then this separation is complicated to configure
     * Nowhere to put additional test related services other than actual IS package which may be undesired to mix 'production' and test code
     * Developers have to check-out the IS package and the test package
+
 **2.** Create a separate IS test package (E.g named as the package under test appended with 'Test') and embed within
   * Pros
     * Can add additional test services
   * Cons
     * Not gaining much over having separate Java project
+
 **3.** Add tests to IS Package under test
   * Pros
     * Can trigger Continuous Integration testing easily when check-ins occur on the package
