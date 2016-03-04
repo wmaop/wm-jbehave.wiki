@@ -1,9 +1,5 @@
 # Welcome
-This Project enables Behavioural Driven Unit Testing for webMethods Designer.
-
-# Why Unit Test with wm-jbehave?
-
-Seperation
+This Project enables Behavioural Driven Unit Testing for webMethods Designer allowing you to easily author tests.
 
 # Getting started
 * Make sure you've followed the installation instruction for wm-aop - Without that install, wm-jbehave will not work as it requires the wm-aop functionality configured and the OrgWmAOP package deployed.
