@@ -6,4 +6,5 @@
 + [Running JBehave Tests](Running-JBehave-Tests)
 + [Syntax for creating JBehave stories](Syntax-for-creating-JBehave-stories)
 + [Pipeline Expressions Using JEXL](Pipeline-Expressions-Using-JEXL)
++ [Best Practices](Best-Practices)
 + [FAQ](FAQ)
