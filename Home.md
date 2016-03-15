@@ -1,5 +1,11 @@
 # Welcome
-This Project enables Behavioural Driven Unit Testing for webMethods Designer allowing you to easily author tests.
+This Project enables Behavioural Driven Unit Testing within webMethods Designer allowing you to easily perform Test Driven Development (TDD) authoring of unit tests for your Integration Server Flow services.  
+
+# 3 Steps to testing success
+
+### Write a story
+### Create data for the story to use
+### Run Stories
 
 # Getting started
 * Make sure you've followed the [installation instructions for wm-aop](https://github.com/wmaop/wm-aop/wiki/Installation-within-Integration-Server) - Without that install, wm-jbehave will not work as it requires the wm-aop functionality configured and the OrgWmAOP package deployed.
