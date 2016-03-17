@@ -1,6 +1,9 @@
 # Welcome
 This Project enables Behavioural Driven Unit Testing within webMethods Designer allowing you to easily perform Test Driven Development (TDD) authoring of unit tests for your Integration Server Flow services.  
 
+![Run stories within Eclipse, Maven, Ant or your favourite JUnit runner](images/homeRunAs.PNG)
+![Adding JBehave as a location](images/addRepository.PNG)
+
 # 3 Steps to testing success
 
 ### Write a story
