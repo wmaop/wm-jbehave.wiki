@@ -1,5 +1,6 @@
 + [Home](Home)
 + [Why unit test using wm-jbehave?](Why-wm-jbehave)
++ [Getting Started](Getting-Started)
 + [Project set up and package options](Project-set-up-and-package-options)
   + [Creating a test project with Maven](Creating-a-test-project-with-Maven)
 + [Installation](Installation)
