@@ -13,7 +13,7 @@ Each sequential step is a phrase based on:
 Taking a standard service, string concatenation, this service can be tested:
 ````
 Scenario: Concatenate two strings
-Given pipeline values inString1 = "hello"; inString2 = "world"
+Given pipeline values inString1 = "hello"; inString2 = " world"
 When invoke pub.string:concat without idata
 Then pipeline has value == "hello world"
 ````
@@ -26,7 +26,7 @@ If the test fails then the unit test will fail, red bar and the step in error hi
 The word _And_ can be used as a synonym, in place of Then to make it more readable when there are multiple Then statements in a Scenario:
 ````
 Scenario:
-Given pipeline values inString1 = "hello"; inString2 = "world"
+Given pipeline values inString1 = "hello"; inString2 = " world"
 When invoke pub.string:concat without idata
 Then pipeline has value == "hello world"
 And pipeline has inString1 == "hello"
@@ -36,7 +36,7 @@ And pipeline has inString1 == "hello"
 ## Pipeline values
 The scenarios rely on the setting up of data into the pipeline then testing that the pipeline has values.  To do this there are two options: Direct set up using a _Given pipeline values_ phrase or supplying data from a file.
 ### Setting pipeline values within the scenario
-A phrase exists that allows one or more simple values such as strings numbers, etc to be set in to the pipeline before the service is called.  Using the phrase **Given pipeline values** followed by one or more _name = value_ assignments sets those into the pipeline.   Where there is more than one required, separate each on the same line with a semicolon followed by a space, e.g `Given pipeline values inString1 = "hello"; inString2 = "world"` 
+A phrase exists that allows one or more simple values such as strings numbers, etc to be set in to the pipeline before the service is called.  Using the phrase **Given pipeline values** followed by one or more _name = value_ assignments sets those into the pipeline.   Where there is more than one required, separate each on the same line with a semicolon followed by a space, e.g `Given pipeline values inString1 = "hello"; inString2 = " world"` 
 
 This method of assignment is not suitable for setting long strings of complex XML, lots of values, etc and where that is required, use an IData file instead.
 
