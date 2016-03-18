@@ -7,7 +7,7 @@ This Project enables Behavioural Driven Unit Testing within webMethods Designer 
 ### Create data for the story to use
 ### Execute Stories
 
-![Run stories within Eclipse, Maven, Ant or your favourite JUnit runner](images/homeRunAs.PNG)
+![Run stories within Eclipse, Maven, Ant or your favourite JUnit runner](https://raw.githubusercontent.com/wiki/wmaop/wm-jbehave/images/homeRunAs.PNG)
 
 # Getting started
 * Make sure you've followed the [installation instructions for wm-aop](https://github.com/wmaop/wm-aop/wiki/Installation-within-Integration-Server) - Without that install, wm-jbehave will not work as it requires the wm-aop functionality configured and the OrgWmAOP package deployed.
