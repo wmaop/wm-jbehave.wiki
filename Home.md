@@ -6,7 +6,6 @@ This Project enables Behavioural Driven Unit Testing within webMethods Designer 
 ### Write a story
 ### Create data for the story to use
 ### Execute Stories
-
 ![Run stories within Eclipse, Maven, Ant or your favourite JUnit runner](https://raw.githubusercontent.com/wiki/wmaop/wm-jbehave/images/homeRunAs.PNG)
 
 # Getting started
