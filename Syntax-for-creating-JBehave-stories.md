@@ -13,7 +13,7 @@ Each sequential step is a phrase based on:
 Taking a standard service, string concatenation, this service can be tested:
 ````
 Scenario: Concatenate two strings
-Given pipeline values inString1 = "hello"; inString2 = " world"
+Given pipeline values inString1 = "hello "; inString2 = "world"
 When invoke pub.string:concat without idata
 Then pipeline has value == "hello world"
 ````
@@ -26,10 +26,10 @@ If the test fails then the unit test will fail, red bar and the step in error hi
 The word _And_ can be used as a synonym, in place of Then to make it more readable when there are multiple Then statements in a Scenario:
 ````
 Scenario:
-Given pipeline values inString1 = "hello"; inString2 = " world"
+Given pipeline values inString1 = "hello "; inString2 = "world"
 When invoke pub.string:concat without idata
 Then pipeline has value == "hello world"
-And pipeline has inString1 == "hello"
+And pipeline has inString1 == "hello "
 ````
 
 # Types of functionality
