@@ -10,3 +10,4 @@ This Project enables Behavioural Driven Unit Testing within webMethods Designer 
 * Install the OrgWmAOPSample IS Package and try running the sample stories.  Use the [Getting Started notes](Getting-Started) to help you understand the basics.
 * Have a look at the [structure of how the files are organised](Project-set-up-and-package-options) either with your IS package or stand-alone
 * [Try creating some of your own tests](Syntax-for-creating-JBehave-stories)
+* Take a look at how using the _wm-aop_ functionality you can [create mocks externally using RESTful calls from other tools](https://github.com/wmaop/wm-aop/wiki/Creating-mocks-from-RESTful-calls)
