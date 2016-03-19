@@ -3,11 +3,7 @@
 
 # Loading the package into Designer
 
-
-If errors exist in project, open the pom.xml file to check if the _wm-jbehave_ dependency is not found.  Verify that your Designer has access to the internet.  You can refresh the project if you correct the problem and its still not apparently working by right clicking on the project and selecting _Maven_ -> _Update Project..._ then clicking _OK_
-
-## Set up where internet access is not available
-In some cases you may not have internet access when setting up or running (But you've got this far in downloading...). 
+When lo
 
 ### Applying the dependency manually
 Applying the test dependency manually is not ideal and forces the same action every time the package is loaded as well as complicating automation testing.
