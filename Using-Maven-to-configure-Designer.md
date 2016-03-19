@@ -1,6 +1,6 @@
 Maven (Within Designer) needs to find the wmaop released files on Bintray to automatically resolve dependencies.  
 
-Add the following to a file called _settings.xml_   Where no previous Maven installation exists, this is in the ''${user.home}/.m2`` directory on Linux or on Windows within the _.m2_ directory of your user profile, e.g. ``C:\Users\Richard\.m2``
+Add the following to a file called _settings.xml_   Where no previous Maven installation exists, this is in the ``${user.home}/.m2`` directory on Linux or on Windows within the _.m2_ directory of your user profile, e.g. ``C:\Users\Richard\.m2``
 
 You can also choose where Designer picks up the _settings.xml_ by changing its default location.  Within Designer, select _Window_ -> _Preferences_ from the menu bar then expand _Maven_ and select _User Settings_.   For the _User Settings_ option you can browse to the location of the _settings.xml_ file.
 
