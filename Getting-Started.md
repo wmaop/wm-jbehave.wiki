@@ -1,7 +1,11 @@
-# Installing the Samples package
+# Installing the Sample package
 
+Download _OrgWmAOPSample_ from the [Downloads](Downloads) page.   Add it to your IS instance and verify it appears in Designer.
 
-# Loading the package into Designer
+The package contains:
+* Services on which the tests execute - You normal business like functionality
+* A top level _src_ folder which follows the Java Maven naming convention and in which the test functionality is stored
+* 
 
 When lo
 
