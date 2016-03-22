@@ -16,7 +16,7 @@ Executing a service doesn’t necessarily prove behaviour so being able to inter
 ## Unit testing with JBehave
 JBehave, JUnit and a custom framework gives an adaptable solution to unit testing.   Fundamentally, JBehave uses a Behavioural Driven Development (BDD) style to describe tests. BDD is a natural language approach to writing tests and is formed of constructs to express the behaviour and expected outcomes.  The approach with JBehave leverages its BDD language style with set phrases suitable for integration unit testing.  Adding the plugin for Designer removes ‘blank editor’ issue when confronted with just plain, non-highlighted text. Its syntax highlight and content assist act as an aide memoire when constructing tests.
 
-To fulfil the need for expressions, Apache Commons JEXL was chosen for its range of expressions, extensibility, maturity. It was easily enabled with just 20 lines of code required to make the pipeline accessible (Implementation is in _wm-aop-util_).
+To fulfil the need for expressions, Apache Commons JEXL was chosen for its range of expressions, extensibility, maturity. It was easily enabled to make the pipeline accessible, with the implementation located in _wm-aop-util_.
 
 Underpinning all of this is an AOP style framework (wm-aop) that allows interception of service before or after they are called, to alter or check the pipeline, or can it replace a service in it entirety to Mock service behaviour.
 
