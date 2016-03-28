@@ -80,9 +80,75 @@ In some cases, matching complex data structures with multiple _Then pipeline_ ma
 
 Documents can be matched with either XML or IData outputs of the document.   The following two examples are the same document but in XML format:
 ````
+<?xml version="1.0" encoding="UTF-8"?>
+<locality>
+    <pcounty id="30" name="North Yorkshire">
+        <parea id="HG">
+            <ptown name="Harrogate"/>
+            <ptown name="Ripon"/>
+            <ptown name="Knaresborough"/>
+        </parea>
+    </pcounty>
+    <pcounty id="46" name="West Yorkshire">
+        <parea>
+            <ptown name="Bradford"/>
+            <ptown name="Shipley"/>
+            <ptown name="Skipton"/>
+        </parea>
+    </pcounty>
+</locality>
 ````
 And IData format:
 ````
+<?xml version="1.0" encoding="UTF-8"?>
+<IDataXMLCoder version="1.0">
+    <record javaclass="com.wm.data.ISMemDataImpl">
+        <value name="fileName">G:\tmp\mydocument.xml</value>
+        <record name="document" javaclass="com.wm.data.BasicData">
+            <value name="@version">1.0</value>
+            <value name="@encoding">UTF-8</value>
+            <record name="locality" javaclass="com.wm.data.BasicData">
+                <array name="pcounty" type="record" depth="1">
+                    <record javaclass="com.wm.data.BasicData">
+                        <value name="@id">30</value>
+                        <value name="@name">North Yorkshire</value>
+                        <record name="parea" javaclass="com.wm.data.BasicData">
+                            <value name="@id">HG</value>
+                            <array name="ptown" type="record" depth="1">
+                                <record javaclass="com.wm.data.BasicData">
+                                    <value name="@name">Harrogate</value>
+                                </record>
+                                <record javaclass="com.wm.data.BasicData">
+                                    <value name="@name">Ripon</value>
+                                </record>
+                                <record javaclass="com.wm.data.BasicData">
+                                    <value name="@name">Knaresborough</value>
+                                </record>
+                            </array>
+                        </record>
+                    </record>
+                    <record javaclass="com.wm.data.BasicData">
+                        <value name="@id">46</value>
+                        <value name="@name">West Yorkshire</value>
+                        <record name="parea" javaclass="com.wm.data.BasicData">
+                            <array name="ptown" type="record" depth="1">
+                                <record javaclass="com.wm.data.BasicData">
+                                    <value name="@name">Bradford</value>
+                                </record>
+                                <record javaclass="com.wm.data.BasicData">
+                                    <value name="@name">Shipley</value>
+                                </record>
+                                <record javaclass="com.wm.data.BasicData">
+                                    <value name="@name">Skipton</value>
+                                </record>
+                            </array>
+                        </record>
+                    </record>
+                </array>
+            </record>
+        </record>
+    </record>
+</IDataXMLCoder>
 ````
 
 ``Then pipeline document myDocument matches data/snippet.xml``
