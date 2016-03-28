@@ -75,10 +75,23 @@ Using the set _Given mock_ a service can be replaced with a mock such that it re
 ### Returning data based on a condition and multiple returns
 * expressions
 
+## Matching documents
+In some cases, matching complex data structures with multiple _Then pipeline_ may be overly verbose and some form of direct xml matching is required.  While the idea of capturing a document and matching against the pipeline seems like the easiest way to match pipeline contents, it's not the most declarative and can lead to lazy matching - Ie, just dump and compare without thinking about or declaring what's important within the document.  To this end, document matching should only be used where there's a lot of data to compare and not as the default means of testing the pipeline.
+
+Documents can be matched with either XML or IData outputs of the document.   The following two examples are the same document but in XML format:
+````
+````
+And IData format:
+````
+````
+
+``Then pipeline document myDocument matches data/snippet.xml``
+
 ## Assertions
 * Conditional or always
 * position as before or after, not invoke
 * Always verify
+
 ## Exceptions
 * Defining exceptions to be thrown in place of a service or before/after to interrupt flow
 * Checking exception otherwise test fails
