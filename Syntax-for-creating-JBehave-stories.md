@@ -98,12 +98,11 @@ Documents can be matched with either XML or IData outputs of the document.   The
     </pcounty>
 </locality>
 ````
-And IData format:
+And IData format as the pipleline document called 'document':
 ````
 <?xml version="1.0" encoding="UTF-8"?>
 <IDataXMLCoder version="1.0">
     <record javaclass="com.wm.data.ISMemDataImpl">
-        <value name="fileName">G:\tmp\mydocument.xml</value>
         <record name="document" javaclass="com.wm.data.BasicData">
             <value name="@version">1.0</value>
             <value name="@encoding">UTF-8</value>
@@ -151,7 +150,28 @@ And IData format:
 </IDataXMLCoder>
 ````
 
-``Then pipeline document myDocument matches data/snippet.xml``
+To make a document match, the following syntax is looking for _myDocument_ in the pipeline and is being matched against the _snippet.xml_:  ``Then pipeline document myDocument matches data/snippet.xml``
+
+The data being offered for match can be either an exact match or partial.   For an exact match, the example above where the document and the data are one for one in their elements and attributes.
+
+A partial match takes the data being offered and as long as there's a corresponding element and attribute where specified it assumes a match.  In this case you dont have to specify every element, just the ones of interest that are to be validated.  So, for the IData shown above we could partially match using:
+````
+<locality>
+    <pcounty id="30">
+        <parea id="HG">
+            <ptown name="Ripon"/>
+        </parea>
+    </pcounty>
+    <pcounty id="46">
+        <parea>
+            <ptown name="Skipton"/>
+        </parea>
+    </pcounty>
+</locality>
+````
+Note that key attributes are specified to identify the elements, such as id and that not all child elements are specified, ie only one _ptown_ element per _parea_.   Where more than one child element exists, say two _ptown_ elements, then as long as both exist, in any order, the match is successful.
+
+When using an IData file as the data to match, the same principal applies in that the data can be trimmed to match just key elements (Represented as _record_ elements).   It will also perform partial match where the IData is represented as an _array_ of records.  In this case, the match is successful if the records match within the array, regardless of order.
 
 ## Assertions
 * Conditional or always
