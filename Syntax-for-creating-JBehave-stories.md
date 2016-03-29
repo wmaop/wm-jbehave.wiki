@@ -216,6 +216,7 @@ Each step must appear on its own line so ignore the word wrapping in the table d
 | **Then mock** _$serviceName$_ **was invoked** _$invokeCount$_ **times** | Verify mock was called | Useful to check that a mock was invoked a number of times. Only works with mocks, not general services |
 | **Then pipeline has** _$jexlPipelineExpression$_ | Verify pipeline contents | |
 | **Then exception** _$exception$_ **was thrown** | Check exception occurred | Verifies that the service exited having thrown the exception specified |
+| **Then pipeline document _$document$_ matches _$idataOrXmlFile$_ ** | Match XML or IData against a pipeline document | Locates the documented named _$document$_ and verify its match against the supplied _$idataOrXmlFile$_ data file.  The data file can be IData or XML and either full or a snippet of data with the correct element hierarchy requried |
 
 | Others | Purpose | Description |
 | :--- | :--- | :--- |
