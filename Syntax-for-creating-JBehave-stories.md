@@ -181,6 +181,8 @@ When using an IData file as the data to match, the same principal applies in tha
 ## Exceptions
 Testing of behaviour should include negative paths where exceptional circumstances need handling and execption handling requires execution.  Instead of service execution, its possible to raise an exception using the syntax ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception name must be the java class name of an exception with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
 
+When testing within a loop you may want an exception to be thrown when a pipeline variable has a particular value (Eg, a piece of data from a service or a point within the loop counter).   Like the mocking of a service, an exception can have a condition applied: ``Given exception java.lang.RuntimeException thrown calling service pub.foo:bar when loopCounter == 5``
+
 * Defining exceptions to be thrown in place of a service or before/after to interrupt flow
 * Checking exception otherwise test fails
  
