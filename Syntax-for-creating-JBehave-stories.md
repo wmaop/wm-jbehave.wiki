@@ -82,6 +82,8 @@ Given mock org.wmaop.test.services:mockedOption always returning data/option-c.x
 When invoke org.wmaop.test.services:concatOptions without idata
 Then pipeline has result == "abc"
 ````
+### Did my mock fire?
+Mocks are a form of assertion (See below for more details) and this allows for checking on the number of times the mock has been called.   In the _Then_ section of the scenario the syntax looks like: ``Then mock org.wmaop.test.services:aMock was invoked 2 times``   Because data is being supplied and the outcome should be known, the invoke check is for the exact number of times its been actioned.
 
 ### Expressions
 Key to a number of statements is the use of expressions to specify the condition to be met before the mock, assertion, etc is actioned.  If you haven't already, take a look at [defining pipeline expressions using JEXL](Pipeline-Expressions-Using-JEXL) for more information about the syntax and options available.
@@ -185,9 +187,20 @@ Note that key attributes are specified to identify the elements, such as id and 
 When using an IData file as the data to match, the same principal applies in that the data can be trimmed to match just key elements (Represented as _record_ elements).   It will also perform partial match where the IData is represented as an _array_ of records.  In this case, the match is successful if the records match within the array, regardless of order.
 
 ## Assertions
-* Conditional or always
-* position as before or after, not invoke
-* Always verify
+Just firing mocks and testing pipeline values might be enough to satisfy you that the test has worked, but sometimes its useful to know that a particular service has been invoked and how many times (Eg, if the service has iterated some data, did it action the correct number?).  Its also useful to know if a service has produced the expected output but it might not be possible to check the eventual pipeline contents due to values being dropped, etc.
+
+''''
+Given MyAssertionName assertion before service org.wmaop.test.services:svcB always
+When invoke org.wmaop.test.services:rootSvc with data/lorem.xml
+Then assertion MyAssertionName was invoked 1 times
+''''
+In this case, before _svcB_ is actioned, the assertion called _MyAssertion_ is triggered to prove that _svcB_ was called.  The _Then_ checks for the assertion name and the number of invocations.
+
+Just like mocks, assertions can have conditions applied to them 
+
+In the above examples, the invocation point has been _before_ a service.   By specifying _after_ instead its possible to verify that a service has returned data or check at the end of a flow.    If you specify _invoke_ as the intercept point this will effectively replace the service with the assertion, effectively creating a blank, featureless mock.
+
+Always ensure there is a _Then assertion..._ statement for every _Given ... assertion_ to verify the assertion - Simply creation an assertion without checking whether its fired wont give you any test results!
 
 ## Exceptions
 Testing of behaviour should include negative paths where exceptional circumstances need handling and execption handling requires execution.  Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.  An example of the syntax is ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception class name must be any java class that is Throwable and with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
