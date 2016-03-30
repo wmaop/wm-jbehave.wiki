@@ -36,7 +36,7 @@ In some documents, the data may appear as an array of elements.  To access array
   </record>
 </IDataXMLCoder>
 ````
-In the case an array of agents are available so to access the first id the expression would be agents[0].agentId
+In the case an array of agents are available so to check the first id the expression would be ``agents[0].agentId == 122``
 
 ## Dealing with special characters - namespaces and other cases
 JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and dollar ($) in names.   In some cases there may be a need to reference a pipeline variable that uses a restricted character such as space, hyphen, dollar, at sign or colon.   Use the backslash character (\) in front of the restricted character to escape it.   Internally within the JEXL processing the backslash is replaced.
