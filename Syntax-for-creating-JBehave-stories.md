@@ -188,12 +188,11 @@ When using an IData file as the data to match, the same principal applies in tha
 
 ## Assertions
 Just firing mocks and testing pipeline values might be enough to satisfy you that the test has worked, but sometimes its useful to know that a particular service has been invoked and how many times (Eg, if the service has iterated some data, did it action the correct number?).  Its also useful to know if a service has produced the expected output but it might not be possible to check the eventual pipeline contents due to values being dropped, etc.
-
-''''
+````
 Given MyAssertionName assertion before service org.wmaop.test.services:svcB always
 When invoke org.wmaop.test.services:rootSvc with data/lorem.xml
 Then assertion MyAssertionName was invoked 1 times
-''''
+````
 In this case, before _svcB_ is actioned, the assertion called _MyAssertion_ is triggered to prove that _svcB_ was called.  The _Then_ checks for the assertion name and the number of invocations.
 
 Just like mocks, assertions can have conditions applied to them 
@@ -203,7 +202,7 @@ In the above examples, the invocation point has been _before_ a service.   By sp
 Always ensure there is a _Then assertion..._ statement for every _Given ... assertion_ to verify the assertion - Simply creation an assertion without checking whether its fired wont give you any test results!
 
 ## Exceptions
-Testing of behaviour should include negative paths where exceptional circumstances need handling and execption handling requires execution.  Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.  An example of the syntax is ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception class name must be any java class that is Throwable and with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
+Testing of behaviour should include negative paths where exceptional circumstances need handling and exeception handling requires execution.  Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.  An example of the syntax is ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception class name must be any java class that is Throwable and with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
 
 ### Conditional Exceptions
 When testing within a loop you may want an exception to be thrown when a pipeline variable has a particular value (Eg, a piece of data from a service or a point within the loop counter).   Like the mocking of a service, an exception can have a condition applied: ``Given exception java.lang.RuntimeException thrown calling service pub.foo:bar when loopCounter == 5``
