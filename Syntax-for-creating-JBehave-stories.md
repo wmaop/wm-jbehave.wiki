@@ -32,16 +32,16 @@ Then pipeline has value == "hello world"
 And pipeline has inString1 == "hello "
 ````
 
-# Types of functionality
+# Functionality in detail
 ## Pipeline values
 The scenarios rely on the setting up of data into the pipeline then testing that the pipeline has values.  To do this there are two options: Direct set up using a _Given pipeline values_ phrase or supplying data from a file.
-### Setting pipeline values within the scenario
+### Setting pipeline values directly within the scenario
 A phrase exists that allows one or more simple values such as strings numbers, etc to be set in to the pipeline before the service is called.  Using the phrase **Given pipeline values** followed by one or more _name = value_ assignments sets those into the pipeline.   Where there is more than one required, separate each on the same line with a semicolon followed by a space, e.g `Given pipeline values inString1 = "hello"; inString2 = " world"` 
 
 This method of assignment is not suitable for setting long strings of complex XML, lots of values, etc and where that is required, use an IData file instead.
 
 ### Supplying data using IData files
-The internal pipeline format of webMethods is known as IData and is a key-value map hierarchy of the pipeline and its documents.   You can see this format if using the _pub.flow:savePipeline_ to capture pipeline contents during a service execution.  The format is well defined and can be easily edited with an XML tool.  Using _savePipeline_ will give examples and if you want to capture data without modifying any flow, the RESTful _pipeline capture_ functionality in _wmaop_ can do that.
+The internal pipeline format of webMethods is known as IData and is a key-value map hierarchy of the pipeline and its documents.   You can see this format if using the _pub.flow:savePipeline_ to capture pipeline contents during a service execution.  The format is well defined and can be easily edited with an XML tool.  Using _savePipeline_ will give examples and if you want to capture data without modifying any flow, the [RESTful _pipeline capture_ functionality in _wmaop_](https://github.com/wmaop/wm-aop/wiki/Creating-mocks-from-RESTful-calls) can do that.
 
 Once you have IData files they can be used to set the pipeline contents when the service under test is invoked with the phrase _When invoke_ xxx _with_ yyy
 This phrase will load the IData from the _yyy_ specified file and set it in the pipeline before the service xxx is called.  An example might be
@@ -67,13 +67,24 @@ Then pipeline has lorem == "amet"
 ## Mocks
 Injecting data into your service and testing the output form the basis of the tests but an important part is eliminating service dependencies so that the test and the package it is deployed in becomes independent.   Mocking out dependant services allows you to control what's returned so that the service under test is exercised without having to set up other systems or complex data flows.
 
-Using the set _Given mock_ a service can be replaced with a mock such that it returns some pipeline values instead of calling the real thing.  There are two alternatives to this approach, always returning data or conditionally returning it.
+Using _Given mock_, a service can be replaced with a mock such that it returns some pipeline values instead of calling the real service.  There are two alternatives to this approach, always returning data or conditionally returning it.
 ### Always returning IData
-
-`Given mock org.wmaop.test:aMockedService always returning data/mydata.xml`
-
+When a fixed response is required where the same data is always supplied, the syntax looks like:
+`Given mock org.wmaop.test:aMockedService always returning data/mydata.xml`   where the service and the IData files are specified.
 ### Returning data based on a condition and multiple returns
-* expressions
+In some cases, the data needs to be varied, depending on the pipeline or presented a particular condition applies.  The syntax in this case is ``Given mock org.wmaop.test:aMockedService returning data/option-a.xml when selection == "a"``   This mock will only fire when _selection_ is set to 'a' otherwise the real service is invoked.   This allows for a service to be overridden only when needed
+
+Taking the conditional approach one step further by overloading the mock definition, the data can be varied depending on the pipeline content and by using an _always returning_ mock as the last definition, a default can be provided:
+````
+Given mock org.wmaop.test.services:mockedOption returning data/option-a.xml when selection == "a"
+Given mock org.wmaop.test.services:mockedOption returning data/option-b.xml when selection == "b"
+Given mock org.wmaop.test.services:mockedOption always returning data/option-c.xml
+When invoke org.wmaop.test.services:concatOptions without idata
+Then pipeline has result == "abc"
+````
+
+### Expressions
+Key to a number of statements is the use of expressions to specify the condition to be met before the mock, assertion, etc is actioned.  If you haven't already, take a look at [defining pipeline expressions using JEXL](Pipeline-Expressions-Using-JEXL) for more information about the syntax and options available.
 
 ## Matching documents
 In some cases, matching complex data structures with multiple _Then pipeline_ may be overly verbose and some form of direct xml matching is required.  While the idea of capturing a document and matching against the pipeline seems like the easiest way to match pipeline contents, it's not the most declarative and can lead to lazy matching - Ie, just dump and compare without thinking about or declaring what's important within the document.  To this end, document matching should only be used where there's a lot of data to compare and not as the default means of testing the pipeline.
