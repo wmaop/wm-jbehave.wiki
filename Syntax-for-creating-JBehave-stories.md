@@ -23,7 +23,7 @@ If the test fails then the unit test will fail, red bar and the step in error hi
 
 ![Failed execution of a story](images/syntaxFailedStory.PNG)
 
-The word _And_ can be used as a synonym, in place of Then to make it more readable when there are multiple Then statements in a Scenario:
+The word _And_ can be used as a synonym in place of _Then_ to make the scenario more readable:
 ````
 Scenario:
 Given pipeline values inString1 = "hello "; inString2 = "world"
@@ -179,11 +179,16 @@ When using an IData file as the data to match, the same principal applies in tha
 * Always verify
 
 ## Exceptions
-Testing of behaviour should include negative paths where exceptional circumstances need handling and execption handling requires execution.  Instead of service execution, its possible to raise an exception using the syntax ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception name must be the java class name of an exception with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
+Testing of behaviour should include negative paths where exceptional circumstances need handling and execption handling requires execution.  Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.  An example of the syntax is ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception class name must be any java class that is Throwable and with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
 
+### Conditional Exceptions
 When testing within a loop you may want an exception to be thrown when a pipeline variable has a particular value (Eg, a piece of data from a service or a point within the loop counter).   Like the mocking of a service, an exception can have a condition applied: ``Given exception java.lang.RuntimeException thrown calling service pub.foo:bar when loopCounter == 5``
 
+### Interrupting execution around services
 * Defining exceptions to be thrown in place of a service or before/after to interrupt flow
+
+### Checking for exceptions
+When an exception is raised in a test, be it from using a _Given exception_ step or from having a service throw an exception, the exception must have a check applied to catch it and verify its existence.   Without a check, the exception is treated as unexpected and the test will fail.   To check for an exception use the syntax of ````
 * Checking exception otherwise test fails
  
 # Syntax
@@ -208,6 +213,9 @@ Each step must appear on its own line so ignore the word wrapping in the table d
 | **Given** _$assertionId$_ **assertion** _$interceptPoint$_ **service** _$serviceName$_ **when** _$jexlPipelineExpression$_ | Defines an assertion to occur on a condition | This is useful for testing that the pipeline had a specific value before or after a particular service was called.   For the _$interceptPoint$_ specify either _before_ or _after_  |	 	 
 | **Given exception** _$exception$_ **thrown calling service** _$serviceName$_ **always** | Raise an exception in place of a service | Always throw an exception whenever the service is called.   Can be used to interrupt service flow|
 | **Given exception** _$exception$_ **thrown calling service** _$serviceName$_ **when** _$jexlPipelineExpression$_ | Raise and exception on a condition | This can be useful to raise an exception in loops or ensuring that the fault condition has been met by interrogating the pipeline.   The _Then exception_ step can be used to test this has occurred.<br><br>**Given exception** _java.lang.RuntimeException_ **thrown calling service** _org.wmap.pub.invoice:createInvoice_ **when** _lineCount = 2_ |
+| **Given exception** _$exception$_ **thrown** _$interceptPoint$_ **calling service** _$serviceName$_ **when** _$jexlPipelineExpression$_ | Raise an exception before or after a service when a condition occurs | |
+| **Given exception** _$exception$_ **thrown** _$interceptPoint$_ **calling service** _$serviceName$_ **always** | always raise an exception before or after a service | |
+
 
 | When | Purpose | Description |
 | :--- | :--- | :--- |
