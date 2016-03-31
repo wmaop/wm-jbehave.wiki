@@ -201,6 +201,8 @@ In the above examples, the invocation point has been _before_ a service.   By sp
 
 Always ensure there is a _Then assertion..._ statement for every _Given ... assertion_ to verify the assertion - Simply creation an assertion without checking whether its fired wont give you any test results!
 
+The assertion (And mock) invoke count lookup uses the serviceName as a prefix rather than an exact match.  This allows a combined count for all mocks or assertions within a package or a combined count where they begin with the name.   For example, a serviceName of "pub.foo:ba" will give a count for "pub.foo:bar" and "pub.foo:bat".    Likewise just using "pub.foo" gives a combined count for all mocks or assertion in that package.   Not that the combined count is only for the mocks and assertions declared in the Given for the scenario, not the whole story (ie just that particular test)
+
 ## Exceptions
 Testing of behaviour should include negative paths where exceptional circumstances need handling and exeception handling requires execution.  Instead of a service executing, its possible to raise an exception instead thereby simulating a failure.  An example of the syntax is ``Given exception java.lang.RuntimeException thrown calling service foo:bar always``   The exception class name must be any java class that is Throwable and with a String constructor (Ie one where the exception message is passed in; This is the norm for most exceptions).
 
@@ -248,7 +250,7 @@ Each step must appear on its own line so ignore the word wrapping in the table d
 | Then | Purpose | Description |
 | :--- | :--- | :--- |
 | **Then assertion** _$assertionId$_ **was invoked** _$invokeCount$_ **times** | Verification that an assertion was executed. | Used to check that an assertion set up with a _Given xxx assertion_ has been called a number of times.  This helps to verify that a loop or iteration through some data for instance has been executed correctly |
-| **Then mock** _$serviceName$_ **was invoked** _$invokeCount$_ **times** | Verify mock was called | Useful to check that a mock was invoked a number of times. Only works with mocks, not general services |
+| **Then mock** _$serviceName$_ **was invoked** _$invokeCount$_ **times** | Verify mock was called | Useful to check that a mock was invoked a number of times. Only works with mocks, not normal services.  The lookup uses the $serviceName$ as a prefix so its possible to get a combined count for all mocks within a package or services beginning with the name (Ie a $serviceName$ of "pub.foo:ba" will give a count for "pub.foo:bar" and "pub.foo:bat") |
 | **Then pipeline has** _$jexlPipelineExpression$_ | Verify pipeline contents | |
 | **Then exception** _$exception$_ **was thrown** | Check exception occurred | Verifies that the service exited having thrown the exception specified |
 | **Then pipeline document** _$document$_ **matches** _$idataOrXmlFile$_ | Match XML or IData against a pipeline document | Locates the documented named _$document$_ and verify its match against the supplied _$idataOrXmlFile$_ data file.  The data file can be IData or XML and either full or a snippet of data with the correct element hierarchy requried |
