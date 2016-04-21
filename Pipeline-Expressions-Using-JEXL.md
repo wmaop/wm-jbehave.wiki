@@ -42,7 +42,7 @@ In the case an array of agents are available so to check the first id the expres
 JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and dollar ($) in names.   In some cases there may be a need to reference a pipeline variable that uses a restricted character such as space, hyphen, dollar, at sign or colon.   Use the backslash character (\) in front of the restricted character to escape it.   Internally within the JEXL processing the backslash is replaced.
 
 * spaces -  such as the Business Rules variable "Project Name"  to "Project\ Name"
-* hyphen - "my-variable"  would become "my\-variable"
+* hyphen - "my-variable"  would become "my\\-variable"
 * colon - colons are used within namespaces, for example, this is a snippet of IData for a document reference:
 ````
 <IDataXMLCoder version="1.0">
@@ -54,7 +54,7 @@ JEXL variable processing supports the use of a-z, A-Z, 0-9, underscore(_) and do
    </record>
 </IDataXMLCoder>
 ````
-Note that the names have a colon in them as the namespace separator.  So a reference to producer.prd:Id would fail.   In this case, escape all colons with \ character  such that this example would now be producer.prd\:Id.
+Note that the names have a colon in them as the namespace separator.  So a reference to producer.prd:Id would fail.   In this case, escape all colons with \ character  such that this example would now be producer.prd\\:Id.
 
 In order to get around the character reference issue, the restricted characters are transformed internally into a simplified code using valid characters.   When things go wrong with your expressions, such as being incorrectly formatted, in error, etc, you may see oddly named variables containing combinations of underscore and three letters.  The internal representation is:
 * Colon is replaced as __col_ (two underscores, 'col' and underscore) so that "foo\:bar" is translated to "foo__col_bar"
