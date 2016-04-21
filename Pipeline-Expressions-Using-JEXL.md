@@ -12,17 +12,30 @@ A JEXL expression allows conditions to be defined such that they can influence t
     <record name="producer" javaclass="com.wm.data.ISMemDataImpl">
       <value name="name">Sumito Namachi</value>
       <value name="contactDuration">36</value>
+    </record>
+    <record javaclass="com.wm.data.ISMemDataImpl">
+      <array name="myArray" type="value" depth="1">
+        <value>entry1</value>
+        <value>entry2</value>
+      </array>
+    </record>
 ````
 Some simple expressions might be:
-* producerId == 2   
-* producer.name == "Sumito Namachi"
-* producer.contractDuration > 24
+* **producerId == 2**   
+* **producer.name == "Sumito Namachi"**
+* **producer.contractDuration > 24**
 
 Its possible to use regular expressions and 'in' style checks:
-* producer.contractDuration =~ [24, 36,48]
-* producer.name =~ "Sumito.*"
+* **producer.contractDuration =~ [24, 36,48]**   -  contact duration exists _in_ array
+* **producer.name =~ "Sumito.*"**   -  Regex match
+* **producer.name =^ "Sum"**  -  Starts with
 
-The [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](JEXL reference guide) has more details.
+Inbuilt Functions
+* **size(myArray) == 2**  -  Checking size of array is expected
+
+
+
+The [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html) has more details.
 
 ### Retrieving array values
 In some documents, the data may appear as an array of elements.  To access arrays the usual Java like syntax of square brackets with an integer value, starting at 0, to indicate the array position.  For example:
