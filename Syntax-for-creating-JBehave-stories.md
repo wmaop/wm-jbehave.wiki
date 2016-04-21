@@ -40,6 +40,8 @@ A phrase exists that allows one or more simple values such as strings numbers, e
 
 This method of assignment is not suitable for setting long strings of complex XML, lots of values, etc and where that is required, use an IData file instead.
 
+## Expressions
+Within the _Then_, expected outcome is described as an expression to test the pipeline that something has happened.  The expression is based on the JEXL syntax with full details of how to use it on the [Pipeline Expressions - Using Jexl](https://github.com/wmaop/wm-jbehave/wiki/Pipeline-Expressions-Using-JEXL) page 
 ### Supplying data using IData files
 The internal pipeline format of webMethods is known as IData and is a key-value map hierarchy of the pipeline and its documents.   You can see this format if using the _pub.flow:savePipeline_ to capture pipeline contents during a service execution.  The format is well defined and can be easily edited with an XML tool.  Using _savePipeline_ will give examples and if you want to capture data without modifying any flow, the [RESTful _pipeline capture_ functionality in _wmaop_](https://github.com/wmaop/wm-aop/wiki/Creating-mocks-from-RESTful-calls) can do that.
 
