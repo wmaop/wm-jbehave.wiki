@@ -92,7 +92,7 @@ When invoke org.wmaop.test.services:empty with data/arrayvalues.xml
 Then pipeline has arrays:contains(files, "test2.xslt") && !arrays:contains(files, "foo")
 ````
 
-* arrays:matches(arr, regex) - Searches for the regex match in the string array arr
+* _arrays:matches(arr, regex) - Searches for the regex match in the string array arr_
 
   Using the data example above, we can match for an entry within the array using a regular expression
 ````
