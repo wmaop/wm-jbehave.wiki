@@ -72,8 +72,32 @@ JEXL also offers the ability to define and use custom functions which are an ext
 
 Current functions available are:
 ### arrays
-* arrays:contains(arr, str)  -  Searches for str in the array arr
+* _arrays:contains(arr, str)  -  Searches for str in the array arr_
+
+  For some given data int the file data/arrayvalues.xml:
+````
+<?xml version="1.0" encoding="UTF-8"?>
+<IDataXMLCoder version="1.0">
+  <record javaclass="com.wm.data.ISMemDataImpl">
+    <array name="files" type="value" depth="1">
+      <value>D:\SoftwareAG\IntegrationServer\packages\OrgWmUtilTest\resources\test.xslt</value>
+      <value>D:\SoftwareAG\IntegrationServer\packages\OrgWmUtilTest\resources\test2.xslt</value>
+    </array>
+  </record>
+</IDataXMLCoder>
+````
+We can check that something does or does not exist
+````
+When invoke org.wmaop.test.services:empty with data/arrayvalues.xml
+Then pipeline has arrays:contains(files, "test2.xslt") && !arrays:contains(files, "foo")
+````
+
 * arrays:matches(arr, regex) - Searches for the regex match in the string array arr
- 
+
+  Using the data example above, we can match for an entry within the array using a regular expression
+````
+When invoke org.wmaop.test.services:empty with data/arrayvalues.xml
+Then pipeline has arrays:matches(files, ".*lt")
+```` 
 ## Further information on JEXL
 Details of the syntax is available at [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html)
