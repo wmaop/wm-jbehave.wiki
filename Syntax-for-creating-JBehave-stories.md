@@ -202,7 +202,7 @@ Just like mocks, assertions can have conditions applied to them
 
 In the above examples, the invocation point has been _before_ a service.   By specifying _after_ instead its possible to verify that a service has returned data or check at the end of a flow.    If you specify _invoke_ as the intercept point this will effectively replace the service with the assertion, effectively creating a blank, featureless mock.
 
-Always ensure there is a _Then assertion..._ statement for every _Given ... assertion_ to verify the assertion - Simply creation an assertion without checking whether its fired wont give you any test results!
+Always ensure there is a _Then assertion..._ statement for every _Given ... assertion_ to verify the assertion - Simply creating an assertion without checking whether its fired wont give you a meaningful result!
 
 The assertion (And mock) invoke count lookup uses the serviceName as a prefix rather than an exact match.  This allows a combined count for all mocks or assertions within a package or a combined count where they begin with the name.   For example, a serviceName of "pub.foo:ba" will give a count for "pub.foo:bar" and "pub.foo:bat".    Likewise just using "pub.foo" gives a combined count for all mocks or assertion in that package.   Not that the combined count is only for the mocks and assertions declared in the Given for the scenario, not the whole story (ie just that particular test)
 
