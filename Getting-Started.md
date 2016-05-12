@@ -3,14 +3,12 @@
 Download _OrgWmAOPSample_ from the [Downloads](Downloads) page.   Add it to your IS instance and verify it appears in Designer.
 
 The package contains:
-* Services on which the tests execute - You normal business like functionality
+* Services on which the tests execute - Your normal business like functionality
 * A top level _src_ folder which follows the Java Maven naming convention and in which the test functionality is stored
 * 
 
-When lo
-
 ### Applying the dependency manually
-Applying the test dependency manually is not ideal and forces the same action every time the package is loaded as well as complicating automation testing.
+Applying the test dependency manually is not ideal and forces the same action every time the package is loaded for use in Designer as well as complicating automated testing.
 * Download the _wm-jbehave_ jar file from the downloads link
 * In Designer, within the Java perspective, right click on the project and select _Disable Maven Nature_
 * Again right click and select _Properties_
