@@ -1,5 +1,10 @@
-** Automated builds will appear here so apologies for the current lack of compiled jars **
+You can download by clicking on the images or links:
 
+* wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
 * wm-aop-util [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
 * OrgWmAOP [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOP/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOP/_latestVersion)
 * OrgWmAOPSample [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOPSample/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOPSample/_latestVersion)
+
+Supporting files needed for wm-aop installation:
+
+* [commons-jexl v2.1.1](http://central.maven.org/maven2/org/apache/commons/commons-jexl/2.1.1/commons-jexl-2.1.1.jar)
