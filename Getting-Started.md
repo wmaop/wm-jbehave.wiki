@@ -1,3 +1,8 @@
+# Installation
+
+* Ensure you've installed the wm-aop jars and the framework is operational.  The notes at [Installation within Integration Server](https://github.com/wmaop/wm-aop/wiki/Installation-within-Integration-Server) will help get you up and running.
+* Follow the [Installation](Installation) notes to set up the JBehave plugin for Designer.
+
 # Installing the Sample package
 
 Download _OrgWmAOPSample_ from the [Downloads](Downloads) page.   Add it to your IS instance and verify it appears in Designer.
@@ -5,7 +10,7 @@ Download _OrgWmAOPSample_ from the [Downloads](Downloads) page.   Add it to your
 The package contains:
 * Services on which the tests execute - Your normal business like functionality
 * A top level _src_ folder which follows the Java Maven naming convention and in which the test functionality is stored
-* 
+* etc.... to be continued...
 
 ### Applying the dependency manually
 Applying the test dependency manually is not ideal and forces the same action every time the package is loaded for use in Designer as well as complicating automated testing.
