@@ -1,5 +1,6 @@
 + [Home](Home)
 + [Getting Started](Getting-Started)
+  + [Understanding how the mocking works](https://github.com/wmaop/wm-aop/wiki/Understanding-how-the-mocking-works)
   + [Installation](Installation)
   + [Using Maven to configure Designer](Using-Maven-to-configure-Designer)
 + [Downloads](Downloads)
