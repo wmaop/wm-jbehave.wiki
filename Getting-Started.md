@@ -10,7 +10,8 @@ Download _OrgWmAOPSample_ from the [Downloads](Downloads) page.   Add it to your
 The package contains:
 * Services on which the tests execute - Your normal business like functionality
 * A top level _src_ folder which follows the Java Maven naming convention and in which the test functionality is stored
-* etc.... to be continued...
+* A SoapUI project held in /src/test/resources/soapui which contains a suite of tests using the RESTful interface
+* wm-jbehave tests in /src/test/resources/stories
 
 ### Applying the dependency manually
 Applying the test dependency manually is not ideal and forces the same action every time the package is loaded for use in Designer as well as complicating automated testing.
@@ -20,11 +21,16 @@ Applying the test dependency manually is not ideal and forces the same action ev
 * Choose the _Java Build Path_, select the _Libraries_ tab then click _Add External JARs..._
 * Select the downloaded _wm-jbehave_ jar file
 
-This should now resolve the problem and no red 'X' should exist against any file.
+This should now resolve the problem and no red 'X' should exist against any file.   Ideally, use Maven to define and import your projects.
 
 ### Local maven
 Setting up locally resolved Maven files is possible.
 
 # Running the stories
+## SoapUI
+Download and install [SoapUI v5.2.1, the free open source version](https://www.soapui.org/downloads/soapui.html) or [trial SoapUI NG Pro as part of ReadyAPI](https://smartbear.com/product/ready-api/soapui-ng/overview/)
+
+Once installed, load the project from src/test/resources/soapui/Samples-soapui-project.xml
+
 
 # Looking at the package structure
