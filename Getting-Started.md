@@ -32,5 +32,11 @@ Download and install [SoapUI v5.2.1, the free open source version](https://www.s
 
 Once installed, load the project from src/test/resources/soapui/Samples-soapui-project.xml
 
+When expanding the project within SoapUI, you will see:
+* Endpoint for the tests are localhost:5555 with the usual credentials
+* A grouping for each type of test or feature is shown.
+* The test steps show different calls
+
+You can run each individually  by right clicking on the test case and selecting to Show the test case editor, or pressing return.  Then press the green 'play' button to execute.  If all is well a green bar should show success.
 
 # Looking at the package structure
