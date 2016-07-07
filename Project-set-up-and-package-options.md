@@ -1,5 +1,5 @@
 A set of JBehave unit tests consist of:
-* The test stories in their '.story' files
+* The test stories in '.story' files
 * Test data used by the mocks and when invoking services
 * A Java class file which the JUnit running within Eclipse identifies as a test and that then executes the stories
 * Dependencies on the _wm-jbehave_ and _JUnit_ jar files for the test running
