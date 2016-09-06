@@ -190,7 +190,9 @@ Note that key attributes are specified to identify the elements, such as id and 
 When using an IData file as the data to match, the same principal applies in that the data can be trimmed to match just key elements (Represented as _record_ elements).   It will also perform partial match where the IData is represented as an _array_ of records.  In this case, the match is successful if the records match within the array, regardless of order.
 
 ## Assertions
-Just firing mocks and testing pipeline values might be enough to satisfy you that the test has worked, but sometimes its useful to know that a particular service has been invoked and how many times (Eg, if the service has iterated some data, did it action the correct number?).  Its also useful to know if a service has produced the expected output but it might not be possible to check the eventual pipeline contents due to values being dropped, etc.
+Firing mocks and testing pipeline values might be enough to satisfy you that the test has worked, but sometimes its useful to know that a particular service has been invoked and how many times (Eg, if the service has iterated some data, did it action the correct number?).  Its also useful to know if a service has produced the expected output but it might not be possible to check the eventual pipeline contents due to values being dropped, etc.
+
+Using Assertions allows you to 'peek' at the pipeline and check that something has happend. 
 ````
 Given MyAssertionName assertion before service org.wmaop.test.services:svcB always
 When invoke org.wmaop.test.services:rootSvc with data/lorem.xml
@@ -198,11 +200,13 @@ Then assertion MyAssertionName was invoked 1 times
 ````
 In this case, before _svcB_ is actioned, the assertion called _MyAssertion_ is triggered to prove that _svcB_ was called.  The _Then_ checks for the assertion name and the number of invocations.
 
-Just like mocks, assertions can have conditions applied to them 
+Just like mocks, assertions can have conditions applied to them so that the assertion only registers as invoked if the condition is met. 
 
 In the above examples, the invocation point has been _before_ a service.   By specifying _after_ instead its possible to verify that a service has returned data or check at the end of a flow.    If you specify _invoke_ as the intercept point this will effectively replace the service with the assertion, effectively creating a blank, featureless mock.
 
 Always ensure there is a _Then assertion..._ statement for every _Given ... assertion_ to verify the assertion - Simply creating an assertion without checking whether its fired wont give you a meaningful result!
+
+Note that you only need assertions when checking flow through a service, usually before or after a particular service of interest is invoked.  If you want to check that your mocks have fired, use the _Then mock_ syntax as shown above in _Did my mock fire?_
 
 The assertion (And mock) invoke count lookup uses the serviceName as a prefix rather than an exact match.  This allows a combined count for all mocks or assertions within a package or a combined count where they begin with the name.   For example, a serviceName of "pub.foo:ba" will give a count for "pub.foo:bar" and "pub.foo:bat".    Likewise just using "pub.foo" gives a combined count for all mocks or assertion in that package.   Not that the combined count is only for the mocks and assertions declared in the Given for the scenario, not the whole story (ie just that particular test)
 
