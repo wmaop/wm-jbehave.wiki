@@ -222,7 +222,10 @@ When testing within a loop you may want an exception to be thrown when a pipelin
 ### Checking for exceptions
 When an exception is raised in a test, be it from using a _Given exception_ step or from having a service throw an exception, the exception must have a check applied to catch it and verify its existence.   Without a check, the exception is treated as unexpected and the test will fail.   To check for an exception use the syntax of ````
 * Checking exception otherwise test fails
- 
+
+# More examples
+A variety test options can be seen in the stories used to test the framework.  Browse through [https://github.com/wmaop/OrgWmAOPTest/tree/master/src/test/resources/stories](https://github.com/wmaop/OrgWmAOPTest/tree/master/src/test/resources/stories) for examples of how to use the framework.  Its also possible to deploy the OrgWmAOPTest package and run all of the tests if you want to experiment with what's there.
+
 # Syntax
 Each line in the story is made up from a step statement based on set phrases.  The phrases are shown below in the table.
 Each step must appear on its own line so ignore the word wrapping in the table due to formatting limitations within the wiki space.
