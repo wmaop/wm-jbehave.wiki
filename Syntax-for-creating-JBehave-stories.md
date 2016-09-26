@@ -71,13 +71,16 @@ Then pipeline has lorem == "amet"
 Injecting data into your service and testing the output form the basis of the tests but an important part is eliminating service dependencies so that the test and the package it is deployed in becomes independent.   Mocking out dependant services allows you to control what's returned so that the service under test is exercised without having to set up other systems or complex data flows.
 
 Using _Given mock_, a service can be replaced with a mock such that it returns some pipeline values instead of calling the real service.  There are two alternatives to this approach, always returning data or conditionally returning it.
+
 ### Always returning IData
 When a fixed response is required where the same data is always supplied, the syntax looks like:
 `Given mock org.wmaop.test:aMockedService always returning data/mydata.xml`   where the service and the IData files are specified.
+
 ### Returning data based on a condition and multiple returns
-In some cases, the data needs to be varied, depending on the pipeline or presented a particular condition applies.  The syntax in this case is ``Given mock org.wmaop.test:aMockedService returning data/option-a.xml when selection == "a"``   This mock will only fire when _selection_ is set to 'a' otherwise the real service is invoked.   This allows for a service to be overridden only when needed
+In some cases, the data needs to be varied, depending on the pipeline or presented a particular condition applies.  The syntax in this case is `Given mock org.wmaop.test:aMockedService returning data/option-a.xml when selection == "a"`   This mock will only fire when _selection_ is set to 'a' otherwise the real service is invoked.   This allows for a service to be overridden only when needed
 
 Taking the conditional approach one step further by overloading the mock definition, the data can be varied depending on the pipeline content and by using an _always returning_ mock as the last definition, a default can be provided:
+
 ````
 Given mock org.wmaop.test.services:mockedOption returning data/option-a.xml when selection == "a"
 Given mock org.wmaop.test.services:mockedOption returning data/option-b.xml when selection == "b"
@@ -85,17 +88,18 @@ Given mock org.wmaop.test.services:mockedOption always returning data/option-c.x
 When invoke org.wmaop.test.services:concatOptions without idata
 Then pipeline has result == "abc"
 ````
+
 ### Returning more than one file
 Sometimes its necessary to return more than one value from a mock, for instance in a loop.  You could define multiple _Given mock_ statement checking for some counter but that's not easy, particularly when nothing indicates the position.   Fortunately its possible to specify more than one file as a comma separated list:
-''''
+````
 Given mock org.wmaop.test.services:mockedOption always returning data/option-c.xml,option-a.xml,option-b.xml
-''''
+````
 In this example when the mock is called it first returns the _option-c.xml_ content from the _data_ directory.  On the next call it returns the _option-a.xml_ file, from the implicit _data_ directory used by the first, then the _option-b.xml_ file.   If called again it loops back around to serve the _option-c.xml_ file, etc.
 
 If the directory is specified anywhere that becomes the default for that and subsequent files so:
-''''
+````
 Given mock org.wmaop.test.services:foo always returning data/a.xml,bar/b.xml,c.xml
-''''
+````
 Would server _a.xml_ from _data_ then both _b.xml_ and _c.xml_ from the _bar_ directory.
 
 ### Did my mock fire?
