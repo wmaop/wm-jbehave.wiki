@@ -220,11 +220,13 @@ When testing within a loop you may want an exception to be thrown when a pipelin
 * Defining exceptions to be thrown in place of a service or before/after to interrupt flow
 
 ### Checking for exceptions
-When an exception is raised in a test, be it from using a _Given exception_ step or from having a service throw an exception, the exception must have a check applied to catch it and verify its existence.   Without a check, the exception is treated as unexpected and the test will fail.
+When an exception is raised in a test, be it from using a _Given exception_ step or from having a service throw an exception, the exception must have a check applied to catch it and verify its existence.   Without a check, the exception is treated as unexpected and the test will fail.  To check for an exception use the syntax of:
 
-To check for an exception use the syntax of ``Then exception com.wm.app.b2b.server.ServiceException was thrown``
+``Then exception com.wm.app.b2b.server.ServiceException was thrown``
 
-Its also possible to check the message and match if it contains a value, etc.   After a _Then exception..._ statement the pipeline has the message inserted as _exceptionMessage_ which allows for a regular pipeline check such as ``And pipeline has exceptionMessage.contains("Service interface name required")``  
+Its also possible to check the message and match if it contains a value, etc.   After a _Then exception..._ statement the pipeline has the message inserted as _exceptionMessage_ which allows for a regular pipeline check such as:
+
+``And pipeline has exceptionMessage.contains("Service interface name required")``  
 
 # More examples
 A variety test options can be seen in the stories used to test the framework.  Browse through [https://github.com/wmaop/OrgWmAOPTest/tree/master/src/test/resources/stories](https://github.com/wmaop/OrgWmAOPTest/tree/master/src/test/resources/stories) for examples of how to use the framework.  Its also possible to deploy the OrgWmAOPTest package and run all of the tests if you want to experiment with what's there.
