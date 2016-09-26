@@ -85,6 +85,19 @@ Given mock org.wmaop.test.services:mockedOption always returning data/option-c.x
 When invoke org.wmaop.test.services:concatOptions without idata
 Then pipeline has result == "abc"
 ````
+### Returning more than one file
+Sometimes its necessary to return more than one value from a mock, for instance in a loop.  You could define multiple _Given mock_ statement checking for some counter but that's not easy, particularly when nothing indicates the position.   Fortunately its possible to specify more than one file as a comma separated list:
+''''
+Given mock org.wmaop.test.services:mockedOption always returning data/option-c.xml,option-a.xml,option-b.xml
+''''
+In this example when the mock is called it first returns the _option-c.xml_ content from the _data_ directory.  On the next call it returns the _option-a.xml_ file, from the implicit _data_ directory used by the first, then the _option-b.xml_ file.   If called again it loops back around to serve the _option-c.xml_ file, etc.
+
+If the directory is specified anywhere that becomes the default for that and subsequent files so:
+''''
+Given mock org.wmaop.test.services:foo always returning data/a.xml,bar/b.xml,c.xml
+''''
+Would server _a.xml_ from _data_ then both _b.xml_ and _c.xml_ from the _bar_ directory.
+
 ### Did my mock fire?
 Mocks are a form of assertion (See below for more details) and this allows for checking on the number of times the mock has been called.   In the _Then_ section of the scenario the syntax looks like: ``Then mock org.wmaop.test.services:aMock was invoked 2 times``   Because data is being supplied and the outcome should be known, the invoke check is for the exact number of times its been actioned.
 
