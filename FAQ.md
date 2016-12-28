@@ -1,5 +1,3 @@
-﻿# FAQ
-
 | Question | Answer |
 | --- | --- |
 | What do I specify in the Given if there are no inputs or mocks required | Given is an optional step so if there's no mock or other set up required, the first step can be a When |
