@@ -18,7 +18,7 @@ With the project created, the next steps set up the library dependencies so that
 * In the _Navigator_ or _Package Explorer_ view, locate the _pom.xml_ file, open it and select the _dependencies_ tab
 * If the version of JUnit is showing as 3.8.1, ie, pre 4.0, click the junit line, click _Properties..._ and change the version to *4.12* then click OK.
 * To add the JBehave runtime to the project, click _Add..._ for the Dependencies and enter
-  * Group Id of *org.wmaop.jbehave*
+  * Group Id of *org.wmaop*
   * Artifact Id of *wm-jbehave*
   * Version of *1.0.0* (Or whatever is the latest.  See the download page for latest versions)
   * Set the _scope_ to *test* and click OK
@@ -26,7 +26,7 @@ With the project created, the next steps set up the library dependencies so that
 ````
 <dependencies>
     <dependency>
-        <groupId>org.wmaop.jbehave</groupId>
+        <groupId>org.wmaop</groupId>
         <artifactId>wm-jbehave</artifactId>
         <version>1.0.0</version>
         <scope>test</scope>
