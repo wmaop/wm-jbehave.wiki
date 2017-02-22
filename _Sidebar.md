@@ -12,4 +12,4 @@
 + [Syntax for creating JBehave stories](Syntax-for-creating-JBehave-stories)
 + [Pipeline Expressions Using JEXL](Pipeline-Expressions-Using-JEXL)
 + [Best Practices](Best-Practices)
-+ [FAQ](FAQ)
++ [FAQ and Problems Encountered](FAQ-and-Problems-Encountered)
