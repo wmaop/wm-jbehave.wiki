@@ -6,7 +6,7 @@ Running JBehave tests results in the execution of a java class, finding the test
 * To set up as an independent project, ie not related to an IS package:
   * Choose a location where the project resides and from which you can commit the project into source control.   Then click _Next_
 * Alternatively, to set up IS package as a Maven project to include tests:
-  * Choose the location where the IS package resides.  This may be local or a remote mount to the _packages_ directory
+  * Choose the location where the IS package resides.  If you're running a local IS instance, navigate to the location of the package or if using a remote server, a mount/mapped drive to the directory.
 * Choose the _maven-archetype-quickstart_  and click Next
 * Enter a group id related to your company domain and team, eg: _com.acme.inttech_
 * Add an artifact id related to the IS package, eg: _ComAcmeBilling_
