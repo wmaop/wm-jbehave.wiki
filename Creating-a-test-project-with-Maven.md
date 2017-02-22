@@ -88,6 +88,10 @@ Then pipeline has value == "hello world"
 ````
 * Run the test by right-clicking on the _TestRunner_ class and selecting _Run As JUnit Test_   Your story should run and show a green bar within the JUnit view.   You can also right-click on the project and run as JUnit.
 
+You may see the following error when first running:
+````
+ Unable to connect to localhost:5555 with Administrator/manage - Connection refused: connect
+````
 If your IS instance is not running as localhost:5555 with the usual Administrator/manage then you'll need to change the run configuration to pass in the server location.
 
 * Right-click on the _TestRunner_ class (Or the project if you're running from there) and select _Run As_ -> _Run configurations..._
