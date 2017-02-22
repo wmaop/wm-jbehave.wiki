@@ -2,7 +2,7 @@ Maven gives an easy way to manage package/project dependencies and provide a con
 
 Running JBehave tests results in the execution of a java class, finding the tests within a directory then exercising these tests against a running IS (Local by default but can be a server elsewhere).   There is no explicit need for the tests to be located within the IS package which they are being tested.  ﻿A test project therefore can be a stand alone Java project that only runs tests or the tests can be included into the IS package and the package Maven enabled.
 
-* From within the Java Perspective in Designer, File -> New -> Maven Project
+* From within the Java Perspective in Designer, File -> New -> Maven Project  (If this is not visible, choose File -> New -> Other... -> Maven -> Maven Project)
 * To set up as an independent project, ie not related to an IS package:
   * Choose a location where the project resides and from which you can commit the project into source control.   Then click _Next_
 * Alternatively, to set up IS package as a Maven project to include tests:
