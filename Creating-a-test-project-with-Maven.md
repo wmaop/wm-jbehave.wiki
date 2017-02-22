@@ -97,7 +97,7 @@ If your IS instance is not running as localhost:5555 with the usual Administrato
 * Right-click on the _TestRunner_ class (Or the project if you're running from there) and select _Run As_ -> _Run configurations..._
 * If you haven't run the project/class before there's none shown so you can either:
   * right click JUnit and select 'new' and ensure its set to JUnit4
-  * or cancel, right click the project/class and select _Run As Junit_ which will of course fail but correctly set up the profile.  Just right click on the project/class and select _Run As_ -> _Run configurations..._
+  * or cancel, right click the project/class and select _Run As JUnit_ which will of course fail but correctly set up the profile.  Just right click on the project/class and select _Run As_ -> _Run configurations..._
 * Click the _Arguments_ tab
 * In the VM arguments section you can add parameters to configure the location, one argument per line.   The values are:
   * -Dwm.server.host=XXX where XXX is the host name or IP address, default is localhost
