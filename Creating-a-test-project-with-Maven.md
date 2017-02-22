@@ -20,7 +20,8 @@ With the project created, the next steps set up the library dependencies so that
 * To add the JBehave runtime to the project, click _Add..._ for the Dependencies and enter
   * Group Id of *org.wmaop*
   * Artifact Id of *wm-jbehave*
-  * Version of *1.0.0* (Or whatever is the latest.  See the download page for latest versions)
+  * Latest version of wm-jbehave:  wm-jbehave [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wmaop/maven/wm-jbehave/_latestVersion)
+
   * Set the _scope_ to *test* and click OK
 * If you click the pom.xml tab there should be the definition with the wm-jbehave and junit dependencies showing:
 ````
@@ -69,6 +70,7 @@ public class TestRunner extends JBehaveRunner {}
 All the configuration at this point is complete.  Next is a simple test to prove the project is set up and the configuration in your IS server is set up correctly.
 * Create your first story.  Right click on _src/test/resources/stories_ and select _New_ -> _Other_ then choose _JBehave Story_ (Or type 'story' at the top)
 ![Create a new story](images/createNewStory.PNG)
+* Click Next >  and give it a name, eg _HelloWorld_ 
 * Paste in a sample to your story to test it: 
 ````
 Verify pipeline interaction
