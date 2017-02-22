@@ -40,6 +40,8 @@ With the project created, the next steps set up the library dependencies so that
 </dependencies>
 ````
 
+If errors exist in the project, open the pom.xml file to check if the _wm-jbehave_ dependency is not found.  Verify that your Designer has access to the internet in order to retrieve the jar dependencies.  You can refresh the project if you correct the problem and its still not apparently working by right clicking on the project and selecting _Maven_ -> _Update Project..._ then clicking _OK_
+
 With the project and dependencies fully defined, next the directories and static configuration needs creating.  This could be from an unzipping of a template, a Maven archetype or other means to create default directory and files.  Within the _Navigator_ view:
 * Create a _src/test/resources/data_ folder into which all your IData XML files should reside
 * Create a _src/test/resources/stories_ folder where all you .story files should be created
