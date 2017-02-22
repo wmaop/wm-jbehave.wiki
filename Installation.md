@@ -2,6 +2,10 @@ The JBehave plug-n for Designer gives syntax highlighting and content assist whe
 
 Note that Designer 9.0 and earlier will not work with the JBehave plugin.  Run it in a regular vanilla Eclipse or a 9.5 or later version of Designer.
 
+# Pre-requisits
+
+Ensure you've deployed the wm-aop framework and made the changes necessary as described on the [Installation within Integration Server](https://github.com/wmaop/wm-aop/wiki/Installation-within-Integration-Server) page.
+
 # Adding the plugin to Designer
 Start Designer then:
 * From the menu bar, select _Help_  then _Install New Software..._
