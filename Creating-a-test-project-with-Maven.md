@@ -20,7 +20,7 @@ With the project created, the next steps set up the library dependencies so that
 * To add the JBehave runtime to the project, click _Add..._ for the Dependencies and enter
   * Group Id of *org.wmaop*
   * Artifact Id of *wm-jbehave*
-  * Latest version of wm-jbehave:  wm-jbehave [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wmaop/maven/wm-jbehave/_latestVersion)
+  * Latest version of wm-jbehave  [ ![](https://api.bintray.com/packages/wmaop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wmaop/maven/wm-jbehave/_latestVersion)
 
   * Set the _scope_ to *test* and click OK
 * If you click the pom.xml tab there should be the definition with the wm-jbehave and junit dependencies showing:
