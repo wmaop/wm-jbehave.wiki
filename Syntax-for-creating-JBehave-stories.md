@@ -289,4 +289,4 @@ Each step must appear on its own line so ignore the word wrapping in the table d
 
 | Others | Purpose | Description |
 | :--- | :--- | :--- |
-| **Then show pipeline in console** | See the state of the returned pipeline | When debugging failing tests, using this step will display in the console the values returned from the service called in the When. Remove this step once the test passes otherwise it causes unnecessary output during test runs. |
+| **Then show pipeline in console** | See the state of the returned pipeline | When debugging failing tests, using this step will display in the console the values returned from the service called in the When. Remove this step once the test passes otherwise it causes unnecessary output during test runs.  Ensure you have a log4j properties file, as noted in the [creating a test project page](Creating-a-test-project-with-Maven), and it is set to output on INFO or DEBUG otherwise the pipeline will not be visible.|
