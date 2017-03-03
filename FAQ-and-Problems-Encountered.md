@@ -1,6 +1,6 @@
 | Question | Answer |
 | --- | --- |
-| When I use _Then show pipeline in console_ I see no output | Check that a _log4j.properties_ has been added to your /src/test/resources folder, it has a stdout definition and the log level at either DEBUG or INFO.  See the page on setting up the project for the example of the log4j file.|
+| When I use _Then show pipeline in console_ I see no output | Check that a _log4j.properties_ has been added to your /src/test/resources folder, it has a stdout definition and the log level at INFO.  See the page on setting up the project for the example of the log4j file.|
 | What do I specify in the Given if there are no inputs or mocks required | Given is an optional step so if there's no mock or other set up required, the first step can be a When |
 | My tests fail with com.wm.app.b2b.server.UnknownServiceException: org.wmaop.reset:resetAdviceAndDisable | Ensure the pkg-wm-aop is installed on the IS server you're connecting to in the features.properties file |
 | Errors appear which look like they're from the remote call to the test server | Check that that AOPChainProcessor is registered in the invokemanager.cnf - see the installations instructions for wm-aop |
