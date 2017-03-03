@@ -49,7 +49,7 @@ With the project and dependencies fully defined, next the directories and static
 * Add a log4j.properties file into _src/test/resources_ with default output:
 ````
 # Root logger option
-log4j.rootLogger=DEBUG, stdout
+log4j.rootLogger=INFO, stdout
 # Direct log messages to stdout
 log4j.appender.stdout=org.apache.log4j.ConsoleAppender
 log4j.appender.stdout.Target=System.out
