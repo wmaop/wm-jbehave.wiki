@@ -1,5 +1,6 @@
 | Question | Answer |
 | --- | --- |
+| My assertion/mock count is wrong | The assertion (And mock) invoke count lookup uses the serviceName as a prefix rather than an exact match. This allows a combined count for all mocks or assertions within a package or a combined count where they begin with the name.  Check your assertion or mock naming and see the [Assertion notes](Syntax-for-creating-JBehave-stories) for more information  |
 | When I use _Then show pipeline in console_ I see no output | Check that a _log4j.properties_ has been added to your /src/test/resources folder, it has a stdout definition and the log level at INFO.  See the page on setting up the project for the example of the log4j file.|
 | What do I specify in the Given if there are no inputs or mocks required | Given is an optional step so if there's no mock or other set up required, the first step can be a When |
 | My tests fail with com.wm.app.b2b.server.UnknownServiceException: org.wmaop.reset:resetAdviceAndDisable | Ensure the pkg-wm-aop is installed on the IS server you're connecting to in the features.properties file |
