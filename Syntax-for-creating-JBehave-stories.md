@@ -67,6 +67,13 @@ Given pipeline values lorem = "amet"
 When invoke org.wmaop.test.services:rootSvc with data/lorem.xml
 Then pipeline has lorem == "amet"
 ````
+## Invoking a service at the start of the test
+A story always has a _When invoke_ line which indicates which service to call. There is a choice of whether to call the service and supply some IData to set up the pipeline or just to call the service with an empty pipeline.   Using the 'with ...' suffix which indicates a file containg data in the IData format (The same XML format as that when you capture a pipeline).  File references are relative from the src/test/resources directory so, for example, specifying data/pubresponse.xml as the name would pull the file from src/test/resources/data/pubresponse.xml
+
+Alternatively the service can be invoked with no inputs.  This is useful if simple pipeline data is already set with the Given pipeline values or no pipeline content is required.
+
+Special attention must be made to the service and whether caching is enabled.   Any service specified in the _When invoke_ line that has caching enabled will still return cached values and therefore give unexpected values, particularly if you're trying to mock services.  You may have to switch off the caching (Not recommended) or alternatively refactor your service to separate the caching from the service behaviour (recommended).    Note that cached services elsewhere in the call stack (Ie called from within the 'invoke' service, etc) will always respond correctly to mocking and should need changing.]
+
 ## Mocks
 Injecting data into your service and testing the output form the basis of the tests but an important part is eliminating service dependencies so that the test and the package it is deployed in becomes independent.   Mocking out dependant services allows you to control what's returned so that the service under test is exercised without having to set up other systems or complex data flows.
 
@@ -277,7 +284,7 @@ Each step must appear on its own line so ignore the word wrapping in the table d
 | When | Purpose | Description |
 | :--- | :--- | :--- |
 | **When invoke** _$serviceName$_ **with** _$idataFile$_ | Invoke a service with data | Used to invoke a service and pass in data to the pipeline.  Normally used to comply with the service inputs and supply data to initiate the test condition |
-| **When invoke** _$serviceName$_ **without idata** | Invoke a service without any input | A straight invoke without using data from a file.  Can be useful if simple pipeline data is already set with the _Given pipeline values_ and not further pipeline content is required |
+| **When invoke** _$serviceName$_ **without idata** | Invoke a service without any input | A straight invoke without using data from a file.  Can be useful if simple pipeline data is already set with the _Given pipeline values_ and no further pipeline content is required |
 
 | Then | Purpose | Description |
 | :--- | :--- | :--- |
