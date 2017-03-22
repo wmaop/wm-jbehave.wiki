@@ -1,5 +1,6 @@
 ﻿# Structure
 Tests are structured in story files, each file having one or more scenarios.   Story files should each have a unique file name, ideally describing the context they're testing.  
+
 Test steps within a scenario follow the BDD naming approach using simple phrases.
 
 Steps allow setting up of pipeline variables establishing mocks, invoking services,
