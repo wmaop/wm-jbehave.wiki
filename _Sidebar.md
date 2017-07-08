@@ -3,7 +3,7 @@
   + [Understanding how the mocking works](https://github.com/wmaop/wm-aop/wiki/Understanding-how-the-mocking-works)
   + [Installation](Installation)
   + [Using Maven to configure Designer](Using-Maven-to-configure-Designer)
-  + [Running JBehave Tests](Running-JBehave-Tests)
+  + [Running and Configuring JBehave Tests](Running-and-Configuring-JBehave-Tests)
 + [Downloads](Downloads)
 + [Why unit test using wm-jbehave?](Why-wm-jbehave)
 + [Project set up and package options](Project-set-up-and-package-options)
