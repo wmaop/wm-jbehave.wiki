@@ -32,6 +32,7 @@ An alternative way is to create a property file.   Within the _src/test/resource
 
 When running tests the config file values will be used in preference of those in the environment.
 
+## Encryption of property values
 In some cases, it might be necessary to encrypt the server password.   wm-jbehave uses the [jasypt library](http://www.jasypt.org/) to decrypt property values.  To create an encrypted password:
 * [Download the jasypt distribution](http://www.jasypt.org/download.html)
 * Follow the instructions on the jasypt site to [encypt a password](http://www.jasypt.org/cli.html) from the command line
