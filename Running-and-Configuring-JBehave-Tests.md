@@ -38,9 +38,14 @@ In some cases, it might be necessary to encrypt the server password.   wm-jbehav
 * Use the output string of the command line encrypt tool as the value for the password, wrapped with ENC( )
 * Ensure that the environment variable _wmaopkey_ is set with the password when running the tests with the property file - Ie, set on the command line as a -D or within the environment of the user.
 
-E.g. we run the jasypt command line tool to encrypt a value using the password _4pPVtN3gCNHe_
+E.g. we run the jasypt command line tool to encrypt a value of 'myserver' which we'll use as the is host password and we'll do this using the encryption password of _4pPVtN3gCNHe_
+
 ````encrypt input=myserver password=4pPVtN3gCNHe````
-The output, in this case _w2zIJW7yTRYa9Bzgoj2qhOQ0Vt6qK6/FLcNxwDtMvl0=_ is set as the password:
+
+The output, in this case _w2zIJW7yTRYa9Bzgoj2qhOQ0Vt6qK6/FLcNxwDtMvl0=_ is set as the server password in the properties file:
 ````wm.server.password=ENC(w2zIJW7yTRYa9Bzgoj2qhOQ0Vt6qK6/FLcNxwDtMvl0=)````
+
 And the encryption password _4pPVtN3gCNHe_ is set as the environment variable _wmaopkey_
+
+Encrypted properties will also work from environment variables or command line supplied environment variables.  Decrypting will occur on any property that is surrounded by ENC(...) and where the _wmaopkey_ environment variable is present
 
