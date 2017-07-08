@@ -1,8 +1,8 @@
 You can download by clicking on the images or links:
 
-* wm-jbehave [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wmaop/maven/wm-jbehave/_latestVersion)
-* wm-aop [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop/_latestVersion)
-* wm-aop-util [ ![Download](https://api.bintray.com/packages/wmaop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wmaop/maven/wm-aop-util/_latestVersion)
+* wm-jbehave [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-jbehave/images/download.svg) ](https://bintray.com/wm-aop/maven/wm-jbehave/_latestVersion)
+* wm-aop [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-aop/images/download.svg) ](https://bintray.com/wm-aop/maven/wm-aop/_latestVersion)
+* wm-aop-util [ ![Download](https://api.bintray.com/packages/wm-aop/maven/wm-aop-util/images/download.svg) ](https://bintray.com/wm-aop/maven/wm-aop-util/_latestVersion)
 * OrgWmAOP [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOP/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOP/_latestVersion)
 * OrgWmAOPSample [ ![Download](https://api.bintray.com/packages/wmaop/generic/OrgWmAOPSample/images/download.svg) ](https://bintray.com/wmaop/generic/OrgWmAOPSample/_latestVersion)
 
