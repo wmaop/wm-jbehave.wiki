@@ -21,7 +21,7 @@ More details about settings on the [Maven settings guide](https://maven.apache.o
                     </snapshots>
                     <id>bintray-wmaop-maven</id>
                     <name>bintray</name>
-                    <url>http://dl.bintray.com/wmaop/maven</url>
+                    <url>http://dl.bintray.com/wm-aop/maven</url>
                 </repository>
             </repositories>
             <pluginRepositories>
@@ -31,7 +31,7 @@ More details about settings on the [Maven settings guide](https://maven.apache.o
                     </snapshots>
                     <id>bintray-wmaop-maven</id>
                     <name>bintray-plugins</name>
-                    <url>http://dl.bintray.com/wmaop/maven</url>
+                    <url>http://dl.bintray.com/wm-aop/maven</url>
                 </pluginRepository>
             </pluginRepositories>
             <id>bintray</id>
